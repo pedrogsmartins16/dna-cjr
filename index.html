@@ -607,6 +607,7 @@ function abreLista(){ if(eu&&eu.tok) desenhaForm(); mostra("form"); carregaMeus(
 var pagD=null, pagSel="", pagEm=false;
 function brl(v){ return (+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
 function dBR(iso){ var a=String(iso||"").split("-"); return a.length===3?a[2]+"/"+a[1]:""; }
+function hm(sg){ var m=Math.round((+sg||0)/60), h=Math.floor(m/60); return h?h+' h'+(m%60?' '+p2(m%60)+' min':''):m+' min'; }
 function nBR(v,c){ return (+v||0).toLocaleString("pt-BR",{minimumFractionDigits:c||0,maximumFractionDigits:c||0}); }
 function kl(v,max){ return !max?"k-no":v>=max-0.01?"k-ok":v>0?"k-mid":"k-no"; }
 function tg(c,t){ return '<span class="tg '+c+'">'+esc(t)+'</span>'; }
@@ -652,7 +653,7 @@ function abreCat(k){
     if(D.length){
       B+='<div class="sh-sec">Dia a dia</div><div class="sh-box"><div class="dbar"><div class="ln" style="bottom:90%"><span>90%</span></div>'+D.map(function(d){ var p=Math.max(3,d.p); return '<i title="'+dBR(d[0])+'" style="height:'+p.toFixed(0)+'%;background:'+(d.p>=99.95?"#22a35f":d.p>=90?"#f0a020":"#e05a4b")+'"></i>'; }).join("")+'</div><div class="dlab"><span>'+dBR(D[0][0])+'</span><span>'+dBR(D[D.length-1][0])+'</span></div></div>';
       B+='<div class="sh-sec">Resumo</div><div class="sh-box"><div class="sh-it"><div class="d"><b>Dias bons</b><small>90% ou mais apontado</small></div>'+tg("ok",bons+" dia(s)")+'</div><div class="sh-it"><div class="d"><b>Dias abaixo de 90%</b><small>onde perdeu valor</small></div>'+tg(ruins.length?"no":"ok",ruins.length+" dia(s)")+'</div></div>';
-      if(ruins.length){ ruins.sort(function(a,b){return a.p-b.p;}); B+='<div class="sh-sec">Onde precisa melhorar</div><div class="sh-box">'+ruins.slice(0,8).map(function(d){ return '<div class="sh-it"><div class="d"><b>'+dBR(d[0])+'</b><small>'+nBR(d[2]/60,1)+' h sem apontamento de '+nBR(d[1]/60,1)+' h de jornada</small></div>'+tg("no",nBR(d.p,0)+"%")+'</div>'; }).join("")+'</div>'; }
+      if(ruins.length){ ruins.sort(function(a,b){return a.p-b.p;}); B+='<div class="sh-sec">Onde precisa melhorar</div><div class="sh-box">'+ruins.slice(0,8).map(function(d){ return '<div class="sh-it"><div class="d"><b>'+dBR(d[0])+'</b><small>'+hm(d[2])+' sem apontamento em '+hm(d[1])+' de jornada</small></div>'+tg("no",nBR(d.p,0)+"%")+'</div>'; }).join("")+'</div>'; }
     }
     B+=dica("Aponte todas as paradas e atividades na macro do caminhão, do início ao fim da jornada. Cada tempo sem apontamento baixa a aderência.");
   } else if(k==="sd"){
