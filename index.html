@@ -93,6 +93,12 @@ textarea{min-height:104px;resize:vertical}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;background:#ffffffee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:8px}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;font-weight:700;font-size:13px;color:var(--fg3);padding:8px 6px;border-radius:14px;cursor:pointer;position:relative}
 .tabs button[aria-current=page]{color:var(--navy);background:#e8eefb}
+.lt{font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg2);margin:22px 4px 10px}
+.pg-tot{text-align:center}.pg-tot b.v{display:block;font-size:36px;letter-spacing:-.02em;color:var(--navy);margin:4px 0}.pg-tot.z b.v{color:var(--red)}
+.pg-c{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.pg-c:first-child{border-top:0}.pg-c div{flex:1;min-width:0}.pg-c small{display:block;color:var(--fg2);font-size:13.5px;margin-top:2px}.pg-c b.r{white-space:nowrap;font-size:16px}
+.pg-bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.pg-bar i{display:block;height:100%;background:var(--navy)}
+.pg-av{background:#fff4e5;border:1px solid #ffd59a;border-radius:14px;padding:12px;margin-bottom:12px;font-size:14.5px}
+.pgsel{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}.pgsel button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px;font-weight:700;color:var(--fg2);cursor:pointer}.pgsel button[aria-pressed=true]{border-color:var(--navy);color:var(--navy);background:#e8eefb}
 .tabs .bd{position:absolute;top:2px;left:calc(50% + 10px);background:var(--warn);color:#fff;border-radius:999px;font-size:11.5px;padding:1px 7px;min-width:20px;text-align:center}
 /* registros */
 .reg{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff;box-shadow:var(--sh)}
@@ -215,6 +221,7 @@ textarea{min-height:104px;resize:vertical}
   </section>
 
   <section id="s-lista" hidden>
+    <div class="lt" id="l-tit">Meus registros</div>
     <div class="card tot">
       <label class="lb" for="l-per" id="l-per-lb" style="text-align:left">Período</label>
       <div class="sel" id="l-per-w"><select id="l-per" aria-label="Período"></select><svg class="ico"><use href="#i-baixo"/></svg></div>
@@ -226,10 +233,14 @@ textarea{min-height:104px;resize:vertical}
     </div>
     <div id="l-itens"></div>
   </section>
+  <section id="s-pag" hidden>
+    <div id="pg-sel" class="pgsel" hidden></div>
+    <div id="pg-corpo"></div>
+  </section>
 </main>
 <nav class="tabs" id="tabs" hidden>
-  <button id="t-novo" aria-current="page"><svg class="ico"><use href="#i-mais"/></svg>Novo registro</button>
-  <button id="t-lista"><svg class="ico"><use href="#i-lista"/></svg>Meus registros<span class="bd" id="t-bd" hidden>0</span></button>
+  <button id="t-novo" aria-current="page"><svg class="ico"><use href="#i-mais"/></svg>DNA<span class="bd" id="t-bd" hidden>0</span></button>
+  <button id="t-lista"><svg class="ico"><use href="#i-lista"/></svg>Pagamento</button>
 </nav>
 
 <script src="config.js"></script>
@@ -268,8 +279,10 @@ function br(iso){var a=String(iso||"").split("-");return a.length===3?a[2]+"/"+a
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
 function novoId(){ var b=new Uint8Array(12); (window.crypto||window.msCrypto).getRandomValues(b); var h=Array.prototype.map.call(b,function(x){return p2(x.toString(16))}).join(""); return "r"+Date.now().toString(36)+h; }
 function icone(n){return '<svg class="ico"><use href="#i-'+n+'"/></svg>';}
-function mostra(t){ tela=t; ["s-conf","s-codigo","s-quem","s-senha","s-troca","s-form","s-ok","s-lista"].forEach(function(s){ $(s).hidden=(s!=="s-"+t); });
-  $("tabs").hidden=!(t==="form"||t==="lista"||t==="ok"); $("t-novo").setAttribute("aria-current",t==="lista"?"false":"page"); $("t-lista").setAttribute("aria-current",t==="lista"?"page":"false"); window.scrollTo(0,0); }
+function mostra(t){ if(t==="lista") t="form";   // 17/12: registros ficam na mesma aba do formulário
+  tela=t; ["s-conf","s-codigo","s-quem","s-senha","s-troca","s-form","s-ok","s-lista","s-pag"].forEach(function(s){ $(s).hidden=(s!=="s-"+t); });
+  if(t==="form"||t==="ok"){ $("s-lista").hidden=false; desenhaLista(); }
+  $("tabs").hidden=!(t==="form"||t==="pag"||t==="ok"); $("t-novo").setAttribute("aria-current",t==="pag"?"false":"page"); $("t-lista").setAttribute("aria-current",t==="pag"?"page":"false"); window.scrollTo(0,0); }
 /* período padrão do DNA: do dia 21 ao dia 20 do mês seguinte (off=0 atual, 1 anterior…) */
 function mkPer(a,b){ return {ini:isoD(a),fim:isoD(b),rot:p2(a.getDate())+"/"+p2(a.getMonth()+1)+" a "+p2(b.getDate())+"/"+p2(b.getMonth()+1)+"/"+b.getFullYear()}; }
 function periodo(off){ var d=new Date(), m=d.getMonth()+(d.getDate()>=21?0:-1)-(off||0); return mkPer(new Date(d.getFullYear(),m,21),new Date(d.getFullYear(),m+1,20)); }
@@ -357,7 +370,7 @@ function entrar(){
   api("POST",null,{acao:"entrar",codigo:codigo,k:o.k,senha:s}).then(function(r){
     $("sen-ok").disabled=false; $("sen-ok").textContent="Entrar";
     if(r&&r.ok&&r.trocar){ trocaPend={eu:{k:r.k,n:r.n,f:r.f,c:r.c,tok:r.tok},novo:true}; abreTroca(); return; }   // 1º acesso: antes de qualquer coisa, cria a senha própria
-    if(r&&r.ok){ eu={k:r.k,n:r.n,f:r.f,c:r.c,tok:r.tok}; sel.fab=r.f&&FAB[r.f]?r.f:""; meusAll=null;
+    if(r&&r.ok){ eu={k:r.k,n:r.n,f:r.f,c:r.c,tok:r.tok}; sel.fab=r.f&&FAB[r.f]?r.f:""; meusAll=null; pagD=null; pagSel="";
       return Promise.all([kvSet("eu",eu),fotos[o.k]?kvSet("fotos",fotos):Promise.resolve()]).then(function(){ desenhaForm(); mostra("form"); sincronizar(); carregaNomes().then(function(){ if(tela==="form") desenhaForm(); }); }); }
     var m={senha:"Senha incorreta."+(r&&r.restam!=null?" Restam "+r.restam+(r.restam===1?" tentativa.":" tentativas."):""),bloqueado:"Muitas tentativas. Aguarde 10 minutos e tente de novo.",sem_acesso:"Você ainda não tem acesso. Fale com o responsável.",codigo:"O código de acesso mudou. Abra o link novo que o responsável enviou."};
     er.textContent=(r&&m[r.erro])||"Não consegui entrar agora. Tente de novo."; er.hidden=false;
@@ -382,7 +395,7 @@ function salvaTroca(){
   api("POST",null,{acao:"trocarSenha",k:e.k,tok:e.tok,nova:a}).then(function(r){
     $("tr-ok").disabled=false; $("tr-ok").textContent="Salvar senha e entrar";
     if(r&&r.ok&&r.tok){
-      eu={k:e.k,n:e.n,f:e.f,c:e.c,tok:r.tok}; sel.fab=e.f&&FAB[e.f]?e.f:""; meusAll=null; trocaPend=null;
+      eu={k:e.k,n:e.n,f:e.f,c:e.c,tok:r.tok}; sel.fab=e.f&&FAB[e.f]?e.f:""; meusAll=null; pagD=null; pagSel=""; trocaPend=null;
       // o tok mudou com a senha: os registros guardados neste celular passam a usar o novo, senão o servidor recusaria
       var ajusta=fila.filter(function(x){return x.k===eu.k&&x.st!=="e"}).map(function(x){ x.tok=r.tok; return filaPut(x); });
       return Promise.all([kvSet("eu",eu)].concat(ajusta)).then(function(){ desenhaForm(); mostra("form"); sincronizar(); carregaNomes().then(function(){ if(tela==="form") desenhaForm(); }); });
@@ -400,7 +413,7 @@ function confereSenha(){
 }
 function sair(){
   if(!confirm("Trocar de usuário?\n\nOs registros que ainda não foram enviados continuam guardados e saem quando você entrar de novo.")) return;
-  eu=null; sel.fab=""; meusAll=null; kvDel("eu").then(function(){ $("q").value=""; $("res").innerHTML=""; $("res")._h=""; mostra("quem"); });
+  eu=null; sel.fab=""; meusAll=null; pagD=null; pagSel=""; kvDel("eu").then(function(){ $("q").value=""; $("res").innerHTML=""; $("res")._h=""; mostra("quem"); });
 }
 
 /* ---------- formulário ---------- */
@@ -414,7 +427,7 @@ function desenhaOpcoes(){
 var VAPID="BOHEgULZCMb0DXY1BNAD62vnQIVskpXE_ysSMK63VXlzlfrqXPOT_OSmD5DVJs3UZvwFbSFnRo4iwPlrt7KjEHo", pushTentou=false;
 function b64u(s){ var p="====".slice(0,(4-s.length%4)%4), b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/")), a=new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
 function pushDa(){ return ("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window); }
-function desenhaAviso(){ var c=$("avisos"); if(c) c.hidden=!(pushDa()&&eu&&eu.tok&&(tela==="form"||tela==="lista"||tela==="ok")&&Notification.permission==="default"); }
+function desenhaAviso(){ var c=$("avisos"); if(c) c.hidden=!(pushDa()&&eu&&eu.tok&&(tela==="form"||tela==="pag"||tela==="ok")&&Notification.permission==="default"); }
 function assinaPush(pedir){   // pedir=true: veio do toque no botão (aí pode perguntar a permissão)
   if(!pushDa()||!eu||!eu.tok) return Promise.resolve(false);
   var perm=Notification.permission, p=perm==="granted"?Promise.resolve("granted"):((pedir&&perm!=="denied")?Promise.resolve(Notification.requestPermission()):Promise.resolve(perm));
@@ -496,7 +509,7 @@ function sincronizar(){
       if(r&&r.ok){ var ids={}; (r.ids||[]).forEach(function(i){ids[i]=1}); if((r.recusados||[]).length){ var rc={}; r.recusados.forEach(function(i){rc[i]=1}); if(eu&&lote.some(function(x){return rc[x.id]&&x.k===eu.k})) reentrar=true; parou=true; }
         return Promise.all(lote.filter(function(x){return ids[x.id]}).map(function(x){ x.st="e"; x.env=Date.now(); return filaPut(x); })); }
       parou=true; }).catch(function(){ parou=true; }); }); },Promise.resolve()).then(function(){
-    sincEm=false; return limpaAntigos(); }).then(function(){ desenhaFila(); if(tela==="ok") mostraOk(); if(tela==="lista") desenhaLista();
+    sincEm=false; return limpaAntigos(); }).then(function(){ desenhaFila(); if(tela==="ok") mostraOk(); if(tela==="form"||tela==="ok") desenhaLista();
     if(reentrar){ var o=(nomes&&nomes.lista||[]).filter(function(x){return eu&&x.k===eu.k})[0]; eu=null; return kvDel("eu").then(function(){ if(o){ abreSenha(o); $("sen-err").textContent="Sua senha mudou. Entre de novo para enviar os registros guardados."; $("sen-err").hidden=false; } else mostra("quem"); }); }
     var ainda=fila.filter(function(x){return x.st!=="e"}).length; clearTimeout(tRetry);
     if(ainda&&!parou){ tentativa++; tRetry=setTimeout(sincronizar,Math.min(300000,20000*Math.pow(2,Math.min(tentativa,4)))); } else if(ainda){ tentativa++; tRetry=setTimeout(sincronizar,Math.min(300000,20000*Math.pow(2,Math.min(tentativa,4)))); } else tentativa=0; });
@@ -532,7 +545,7 @@ function desenhaLista(){
 }
 function carregaMeus(){   // todos os registros da pessoa (qualquer celular): daí saem os períodos que têm lançamento
   if(!eu||!eu.tok||!URL_API||!codigo||navigator.onLine===false) return Promise.resolve();
-  return api("GET",{acao:"meus",k:eu.k,tok:eu.tok,ini:"",fim:""}).then(function(r){ if(r&&r.ok){ meusAll=r.regs||[]; kvSet("meus-"+eu.k,meusAll); if(tela==="lista") desenhaLista(); if(tela==="form") desenhaForm(); avisaRecusas(); } }).catch(function(){});
+  return api("GET",{acao:"meus",k:eu.k,tok:eu.tok,ini:"",fim:""}).then(function(r){ if(r&&r.ok){ meusAll=r.regs||[]; kvSet("meus-"+eu.k,meusAll); if(tela==="form"||tela==="ok") desenhaLista(); if(tela==="form") desenhaForm(); avisaRecusas(); } }).catch(function(){});
 }
 /* DNA recusado pelo gestor: aviso na tela + notificação do celular (uma vez por registro) */
 function avisaRecusas(){
@@ -540,7 +553,7 @@ function avisaRecusas(){
   kvGet(chave).then(function(v){ var vistos=v||{}, novos=rec.filter(function(x){return !vistos[x.id]}); if(!novos.length) return;
     var x=novos[0], tit=novos.length>1?novos.length+" DNAs recusados pelo gestor":"Seu DNA de "+br(x.dia)+" foi recusado", txt=novos.length>1?"Toque para ver os motivos.":"Motivo: "+(x.mot||"sem descrição");
     var av=$("rec-av"); if(!av){ av=document.createElement("div"); av.id="rec-av"; av.setAttribute("role","alert"); document.body.appendChild(av); }
-    av.innerHTML="<b>"+esc(tit)+"</b>"+esc(txt)+"<small>Toque para abrir Meus registros</small>"; av.hidden=false;
+    av.innerHTML="<b>"+esc(tit)+"</b>"+esc(txt)+"<small>Toque para ver em Meus registros</small>"; av.hidden=false;
     av.onclick=function(){ av.hidden=true; abreLista(); };
     try{ if(("Notification" in window)&&Notification.permission==="granted"&&navigator.serviceWorker) navigator.serviceWorker.ready.then(function(sw){ sw.showNotification(tit,{body:txt,icon:"icon-192.png",badge:"icon-mono.png",tag:"dna-rec-"+Date.now(),renotify:true,silent:false,vibrate:[300,150,300,150,300],requireInteraction:true}); }); }catch(e){}
     novos.forEach(function(y){ vistos[y.id]=1; }); kvSet(chave,vistos);
@@ -549,7 +562,43 @@ function avisaRecusas(){
 setInterval(function(){ if(!document.hidden&&eu&&eu.tok) carregaMeus(); },60000);
 setTimeout(function(){ if(eu&&eu.tok) carregaMeus(); },2500);
 document.addEventListener("visibilitychange",function(){ if(!document.hidden&&eu&&eu.tok) carregaMeus(); });
-function abreLista(){ desenhaLista(); mostra("lista"); carregaMeus(); }
+function abreLista(){ if(eu&&eu.tok) desenhaForm(); mostra("form"); carregaMeus(); setTimeout(function(){ var t=$("l-tit"); if(t) t.scrollIntoView({behavior:"smooth"}); },60); }
+/* ---------- Pagamento: a premiação da pessoa (foto que o Portal salva a cada hora; período atual e anterior) ---------- */
+var pagD=null, pagSel="", pagEm=false;
+function brl(v){ return (+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function desenhaPag(){
+  var c=$("pg-corpo"), sl=$("pg-sel"); if(!c) return;
+  if(!pagD){ sl.hidden=true; c.innerHTML='<div class="card centro"><p class="sub" style="margin:0">'+(navigator.onLine===false?"Sem internet. Conecte-se para ver o seu pagamento.":"Carregando o seu pagamento…")+'</p></div>'; return; }
+  var L=pagD.per||[];
+  if(!L.length){ sl.hidden=true; c.innerHTML='<div class="card centro"><h2>Ainda sem valores</h2><p class="sub" style="margin:0">Não achamos premiação no seu nome neste período. Se você é motorista e acha que é um erro, fale com o seu gestor.</p></div>'; return; }
+  if(!pagSel||!L.some(function(x){return x.per===pagSel})) pagSel=L[0].per;
+  sl.hidden=L.length<2; sl.innerHTML=L.map(function(x){ return '<button data-per="'+esc(x.per)+'" aria-pressed="'+(x.per===pagSel)+'">'+(x.atual?"Período atual":"Período anterior")+'<br><small>'+esc(x.rot||"")+'</small></button>'; }).join("");
+  [].forEach.call(sl.querySelectorAll("button"),function(b){ b.onclick=function(){ pagSel=b.dataset.per; desenhaPag(); }; });
+  var P=L.filter(function(x){return x.per===pagSel})[0], v=P.v||{}, z=!!v.sp;
+  var at=P.at?new Date(+P.at):null, atT=at?p2(at.getDate())+"/"+p2(at.getMonth()+1)+" às "+p2(at.getHours())+":"+p2(at.getMinutes()):"";
+  function cr(nome,val,max,det){ var pc=max?Math.max(0,Math.min(100,val/max*100)):0; return '<div class="pg-c"><div><b>'+nome+'</b><small>'+det+'</small><div class="pg-bar"><i style="width:'+pc.toFixed(0)+'%"></i></div></div><b class="r">'+(val==null?"—":brl(val))+'</b></div>'; }
+  var h='<div class="card pg-tot'+(z?" z":"")+'"><label class="lb">'+(P.atual?"Prévia do período atual":"Período anterior")+'</label><b class="v">'+brl(v.tot)+'</b><p class="sub" style="margin:0">'+esc(P.rot||"")+(z?"":" · de "+brl(1953.73))+'</p></div>';
+  if(z) h+='<div class="pg-av"><b>Não recebe neste período.</b> '+esc(v.nr||"")+'</div>';
+  else if(v.fd&&v.fat<1) h+='<div class="pg-av"><b>Férias em parte do período:</b> '+v.fd+' dia(s). Algumas categorias recebem '+Math.round(v.fat*100)+'% do valor.</div>';
+  if(P.atual) h+='<div class="pg-av" style="background:#eef3fb;border-color:#c9d8f2">Valores parciais: mudam até o dia 20, quando o período fecha.</div>';
+  h+='<div class="card">'
+    +cr("Produtividade",v.prod,500,(v.km!=null?v.km.toLocaleString("pt-BR")+" km de 6.000":"km ainda não informado"))
+    +cr("Apontamentos",v.ap,250,(v.ad?String(v.ad).replace(".",",")+"% de aderência (mín. 90%)":"sem apontamentos"))
+    +cr("Smart Drive",v.sd,250,(v.cat?"Patente "+esc(v.cat):"sem patente"))
+    +cr("Segurança",v.seg,250,(+v.pts?String(v.pts).replace(".",",")+" ponto(s) em tratativas (zera em 30)":"nenhum ponto em tratativas"))
+    +cr("DNA",v.dna,453.73,(v.dn||0)+" DNA(s) contado(s), meta de 2")
+    +cr("Organização",v.org,250,v.org?"ok":"não atingido")+'</div>';
+  h+='<p class="sub centro" style="font-size:13px">Atualizado em '+atT+'. Os valores são conferidos pelo gestor antes do pagamento.</p>';
+  c.innerHTML=h;
+}
+function carregaPag(){
+  if(!eu||!eu.tok||!URL_API||navigator.onLine===false||pagEm) return Promise.resolve();
+  pagEm=true;
+  return api("GET",{acao:"premio",k:eu.k,tok:eu.tok}).then(function(r){ if(r&&r.ok){ pagD={per:r.per||[]}; kvSet("pag-"+eu.k,pagD); } }).catch(function(){}).then(function(){ pagEm=false; if(tela==="pag") desenhaPag(); });
+}
+function abrePag(){ if(!eu||!eu.tok){ mostra("quem"); return; }
+  if(!pagD){ var k0=eu.k; kvGet("pag-"+k0).then(function(v){ if(v&&!pagD&&eu&&eu.k===k0){ pagD=v; if(tela==="pag") desenhaPag(); } }).catch(function(){}); }
+  desenhaPag(); mostra("pag"); carregaPag(); }
 
 /* ---------- instalação / sem internet ---------- */
 var promptInst=null;
@@ -591,7 +640,7 @@ function ligaEventos(){
   $("f").addEventListener("submit",salvar);
   $("ok-novo").onclick=function(){ desenhaForm(); mostra("form"); };
   $("t-novo").onclick=function(){ (eu&&eu.tok)?(desenhaForm(),mostra("form")):mostra("quem"); if(eu&&eu.tok) carregaNomes().then(function(){ if(tela==="form") desenhaForm(); }).catch(function(){}); };   // confere o número com o servidor toda vez que abre a aba
-  $("t-lista").onclick=abreLista;
+  $("t-lista").onclick=abrePag;
   $("l-per").addEventListener("change",function(){ perSel=$("l-per").value; desenhaLista(); });  $("l-env").onclick=function(){ tentativa=0; sincronizar(); };
   $("l-itens").addEventListener("click",function(e){ var b=e.target.closest("[data-del]"); if(!b||b.disabled) return; var id=b.dataset.del, noServ=b.dataset.env==="1";
     if(!confirm("Apagar este DNA? Não dá para desfazer.")) return;
@@ -623,7 +672,7 @@ function inicia(){
     // atualização na hora: confere se há versão nova ao abrir e sempre que o app volta para a frente; quando a versão nova assume, recarrega sozinho
     var tinha=!!navigator.serviceWorker.controller, recarregou=false;
     navigator.serviceWorker.addEventListener("controllerchange",function(){ if(!tinha){ tinha=true; return; } if(recarregou) return; recarregou=true; location.reload(); });
-    navigator.serviceWorker.addEventListener("message",function(ev){ if(ev.data&&ev.data.dna==="enviado") filaTodos().then(function(L){ fila=L||[]; desenhaFila(); if(tela==="lista") desenhaLista(); }); });
+    navigator.serviceWorker.addEventListener("message",function(ev){ if(ev.data&&ev.data.dna==="enviado") filaTodos().then(function(L){ fila=L||[]; desenhaFila(); if(tela==="form"||tela==="ok") desenhaLista(); }); });
     navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){
       var confere=function(){ try{ reg.update(); }catch(e){} };
       confere(); document.addEventListener("visibilitychange",function(){ if(!document.hidden) confere(); }); setInterval(confere,5*60*1000);
