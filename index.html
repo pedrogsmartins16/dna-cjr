@@ -94,11 +94,43 @@ textarea{min-height:104px;resize:vertical}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;font-weight:700;font-size:13px;color:var(--fg3);padding:8px 6px;border-radius:14px;cursor:pointer;position:relative}
 .tabs button[aria-current=page]{color:var(--navy);background:#e8eefb}
 .lt{font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg2);margin:22px 4px 10px}
-.pg-tot{text-align:center}.pg-tot b.v{display:block;font-size:36px;letter-spacing:-.02em;color:var(--navy);margin:4px 0}.pg-tot.z b.v{color:var(--red)}
-.pg-c{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.pg-c:first-child{border-top:0}.pg-c div{flex:1;min-width:0}.pg-c small{display:block;color:var(--fg2);font-size:13.5px;margin-top:2px}.pg-c b.r{white-space:nowrap;font-size:16px}
-.pg-bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.pg-bar i{display:block;height:100%;background:var(--navy)}
-.pg-av{background:#fff4e5;border:1px solid #ffd59a;border-radius:14px;padding:12px;margin-bottom:12px;font-size:14.5px}
-.pgsel{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}.pgsel button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px;font-weight:700;color:var(--fg2);cursor:pointer}.pgsel button[aria-pressed=true]{border-color:var(--navy);color:var(--navy);background:#e8eefb}
+.pgsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.pgsel button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 8px;font-weight:800;color:var(--fg2);cursor:pointer;font-size:14px;line-height:1.25}.pgsel button small{font-weight:600;font-size:12px;opacity:.8}.pgsel button[aria-pressed=true]{border-color:var(--navy);color:var(--navy);background:#e8eefb}
+.pg-hero{background:linear-gradient(140deg,#13284d,#1f4a8c 65%,#2c64b4);color:#fff;border-radius:24px;padding:20px;margin-bottom:14px;box-shadow:0 10px 26px -12px #13284d99;display:flex;align-items:center;gap:16px;position:relative;overflow:hidden}
+.pg-hero::after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:#ffffff10}
+.pg-hero .g{width:112px;height:112px;flex:none;position:relative}.pg-hero .g svg{width:100%;height:100%;transform:rotate(-90deg)}.pg-hero .g circle{fill:none;stroke-width:11}.pg-hero .g .tr{stroke:#ffffff26}.pg-hero .g .pr{stroke:#5be39c;stroke-linecap:round}
+.pg-hero .g div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.pg-hero .g b{font-size:24px}.pg-hero .g small{font-size:11px;opacity:.8}
+.pg-hero .t{flex:1;min-width:0;position:relative;z-index:1}.pg-hero .t small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:800}.pg-hero .t b{display:block;font-size:30px;letter-spacing:-.02em;margin:3px 0}.pg-hero .t span{font-size:13.5px;opacity:.85}
+.pg-hero.z .g .pr{stroke:#ff8a80}
+.pg-nota{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:14px;background:#eef3fb;border:1px solid #c9d8f2;color:#203a66}.pg-nota.w{background:#fff4e5;border-color:#ffd59a;color:#6b4300}.pg-nota.r{background:#fdecec;border-color:#f5b5b5;color:#8a1c1c}.pg-nota .ico{margin-top:1px}
+.pg-cats{display:grid;gap:10px}
+.pg-cat{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh);cursor:pointer;color:inherit;font:inherit;transition:transform .12s}
+.pg-cat:active{transform:scale(.98)}
+.pg-cat .ci{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}.pg-cat .ci .ico{width:22px;height:22px}
+.pg-cat .cx{flex:1;min-width:0}.pg-cat .cx b{display:block;font-size:15.5px}.pg-cat .cx small{display:block;color:var(--fg2);font-size:13px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-cat .cb{height:6px;border-radius:9px;background:#e9edf3;margin-top:7px;overflow:hidden}.pg-cat .cb i{display:block;height:100%;border-radius:9px}
+.pg-cat .cv{text-align:right;flex:none}.pg-cat .cv b{display:block;font-size:15.5px}.pg-cat .cv small{font-size:11.5px;color:var(--fg3)}
+.k-ok .ci{background:#e3f6ec;color:#16804a}.k-ok .cb i{background:#22a35f}
+.k-mid .ci{background:#fff2dc;color:#b46a00}.k-mid .cb i{background:#f0a020}
+.k-no .ci{background:#fdeaea;color:#c0392b}.k-no .cb i{background:#e05a4b}
+.pg-rod{text-align:center;color:var(--fg3);font-size:12.5px;margin:16px 0 4px}
+/* folha de detalhe */
+.sh-fundo{position:fixed;inset:0;background:#0b1a3366;z-index:60;opacity:0;transition:opacity .2s}.sh-fundo.on{opacity:1}
+.sh{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--bg,#f4f6fa);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:0 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.sh.on{transform:none}
+.sh-h{position:sticky;top:0;background:inherit;padding:10px 0 12px;display:flex;align-items:center;gap:12px;z-index:1}.sh-h::before{content:"";position:absolute;top:6px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:9px;background:#c9d1dd}
+.sh-h .ci{margin-top:10px}.sh-h .tt{flex:1;margin-top:10px}.sh-h .tt b{display:block;font-size:18px}.sh-h .tt small{color:var(--fg2);font-size:13px}
+.sh-x{margin-top:10px;border:0;background:#e6ebf2;width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--fg2);display:flex;align-items:center;justify-content:center}
+.sh-big{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;text-align:center}.sh-big b{font-size:32px;display:block;letter-spacing:-.02em}.sh-big span{color:var(--fg2);font-size:13.5px}
+.sh-sec{font-weight:800;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg2);margin:16px 2px 8px}
+.sh-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.sh-it{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}.sh-it:first-child{border-top:0}.sh-it .d{flex:1;min-width:0}.sh-it .d small{display:block;color:var(--fg2);font-size:12.5px}
+.tg{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}.tg.ok{background:#e3f6ec;color:#16804a}.tg.mid{background:#fff2dc;color:#b46a00}.tg.no{background:#fdeaea;color:#c0392b}
+.dbar{display:flex;align-items:flex-end;gap:3px;height:110px;padding-top:6px;position:relative}.dbar i{flex:1;border-radius:4px 4px 2px 2px;min-width:4px}.dbar .ln{position:absolute;left:0;right:0;border-top:2px dashed #e05a4b;opacity:.6}.dbar .ln span{position:absolute;right:0;top:-17px;font-size:10.5px;color:#c0392b;font-weight:800}
+.dlab{display:flex;justify-content:space-between;font-size:11px;color:var(--fg3);margin-top:4px}
+.esc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.esc div{border-radius:14px;padding:10px 4px;text-align:center;border:2px solid var(--line);background:var(--card);font-size:12.5px}.esc div b{display:block;font-size:13.5px}.esc div.on{border-color:currentColor;box-shadow:0 4px 14px -6px currentColor}
+.lim{position:relative;height:14px;border-radius:9px;background:linear-gradient(90deg,#22a35f,#f0a020 60%,#e05a4b);margin:22px 0 6px}.lim i{position:absolute;top:-6px;width:4px;height:26px;margin-left:-2px;background:#13284d;border-radius:3px}.lim span{position:absolute;top:-24px;transform:translateX(-50%);font-size:12px;font-weight:800;white-space:nowrap}
+.slots{display:flex;gap:10px;justify-content:center;margin:6px 0}.slots div{width:64px;height:64px;border-radius:18px;border:2px dashed #c9d1dd;display:flex;align-items:center;justify-content:center;color:#c9d1dd}.slots div.on{border:0;background:#22a35f;color:#fff}.slots .ico{width:30px;height:30px}
+.dica{display:flex;gap:10px;background:#eef3fb;border-radius:14px;padding:12px;font-size:14px;color:#203a66;margin-bottom:12px}.dica .ico{flex:none;margin-top:1px}
 .tabs .bd{position:absolute;top:2px;left:calc(50% + 10px);background:var(--warn);color:#fff;border-radius:999px;font-size:11.5px;padding:1px 7px;min-width:20px;text-align:center}
 /* registros */
 .reg{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff;box-shadow:var(--sh)}
@@ -127,6 +159,14 @@ textarea{min-height:104px;resize:vertical}
     <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-olho-x" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.9 9.9 0 0 0 4-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
     <symbol id="i-mais" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-premio" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></symbol>
+    <symbol id="i-ap" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8.5 15l2 2 4-4"/></symbol>
+    <symbol id="i-sd" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-km" viewBox="0 0 24 24"><path d="M3 17h2l2-6h10l2 6h2"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M9 7h6"/></symbol>
+    <symbol id="i-dna" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-seg" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></symbol>
+    <symbol id="i-org" viewBox="0 0 24 24"><path d="M4 21h16M6 21V9l6-5 6 5v12"/><path d="M10 21v-6h4v6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-lista" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
     <symbol id="i-troca" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
     <symbol id="i-volta" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
@@ -240,7 +280,7 @@ textarea{min-height:104px;resize:vertical}
 </main>
 <nav class="tabs" id="tabs" hidden>
   <button id="t-novo" aria-current="page"><svg class="ico"><use href="#i-mais"/></svg>DNA<span class="bd" id="t-bd" hidden>0</span></button>
-  <button id="t-lista"><svg class="ico"><use href="#i-lista"/></svg>Pagamento</button>
+  <button id="t-lista"><svg class="ico"><use href="#i-premio"/></svg>Premiação</button>
 </nav>
 
 <script src="config.js"></script>
@@ -566,30 +606,90 @@ function abreLista(){ if(eu&&eu.tok) desenhaForm(); mostra("form"); carregaMeus(
 /* ---------- Pagamento: a premiação da pessoa (foto que o Portal salva a cada hora; período atual e anterior) ---------- */
 var pagD=null, pagSel="", pagEm=false;
 function brl(v){ return (+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function dBR(iso){ var a=String(iso||"").split("-"); return a.length===3?a[2]+"/"+a[1]:""; }
+function nBR(v,c){ return (+v||0).toLocaleString("pt-BR",{minimumFractionDigits:c||0,maximumFractionDigits:c||0}); }
+function kl(v,max){ return !max?"k-no":v>=max-0.01?"k-ok":v>0?"k-mid":"k-no"; }
+function tg(c,t){ return '<span class="tg '+c+'">'+esc(t)+'</span>'; }
+var PG_CATS=[   // mesma ordem da Premiação no sistema
+  {k:"ap",nome:"Apontamentos",ic:"ap",max:250,res:function(v){ return v.ad?nBR(v.ad,1)+"% de aderência":"sem apontamentos no período"; }},
+  {k:"sd",nome:"Smart Drive",ic:"sd",max:250,res:function(v){ return v.cat?"Patente "+v.cat:"abaixo de Prata"; }},
+  {k:"prod",nome:"Produtividade",ic:"km",max:500,res:function(v){ return v.km!=null?nBR(v.km)+" km de 6.000":"km ainda não informado"; }},
+  {k:"dna",nome:"DNA",ic:"dna",max:453.73,res:function(v){ return (v.dn||0)+" de 2 DNAs"+(v.inj?" · falta injustificada":""); }},
+  {k:"seg",nome:"Segurança",ic:"seg",max:250,res:function(v){ return +v.pts?nBR(v.pts,1)+" ponto(s) em tratativas":"nenhum ponto em tratativas"; }},
+  {k:"org",nome:"Organização",ic:"org",max:250,res:function(v){ return v.org?"Organização e limpeza em dia":"não atingido"; }}
+];
+function pgPer(){ var L=(pagD&&pagD.per)||[]; return L.filter(function(x){return x.per===pagSel})[0]||null; }
 function desenhaPag(){
   var c=$("pg-corpo"), sl=$("pg-sel"); if(!c) return;
-  if(!pagD){ sl.hidden=true; c.innerHTML='<div class="card centro"><p class="sub" style="margin:0">'+(navigator.onLine===false?"Sem internet. Conecte-se para ver o seu pagamento.":"Carregando o seu pagamento…")+'</p></div>'; return; }
+  if(!pagD){ sl.hidden=true; c.innerHTML='<div class="card centro"><p class="sub" style="margin:0">'+(navigator.onLine===false?"Sem internet. Conecte-se para ver a sua premiação.":"Carregando a sua premiação…")+'</p></div>'; return; }
   var L=pagD.per||[];
   if(!L.length){ sl.hidden=true; c.innerHTML='<div class="card centro"><h2>Ainda sem valores</h2><p class="sub" style="margin:0">Não achamos premiação no seu nome neste período. Se você é motorista e acha que é um erro, fale com o seu gestor.</p></div>'; return; }
   if(!pagSel||!L.some(function(x){return x.per===pagSel})) pagSel=L[0].per;
   sl.hidden=L.length<2; sl.innerHTML=L.map(function(x){ return '<button data-per="'+esc(x.per)+'" aria-pressed="'+(x.per===pagSel)+'">'+(x.atual?"Período atual":"Período anterior")+'<br><small>'+esc(x.rot||"")+'</small></button>'; }).join("");
   [].forEach.call(sl.querySelectorAll("button"),function(b){ b.onclick=function(){ pagSel=b.dataset.per; desenhaPag(); }; });
-  var P=L.filter(function(x){return x.per===pagSel})[0], v=P.v||{}, z=!!v.sp;
+  var P=pgPer(), v=P.v||{}, z=!!v.sp, MAX=1953.73, pc=z?0:Math.min(1,(+v.tot||0)/MAX), C=2*Math.PI*48;
   var at=P.at?new Date(+P.at):null, atT=at?p2(at.getDate())+"/"+p2(at.getMonth()+1)+" às "+p2(at.getHours())+":"+p2(at.getMinutes()):"";
-  function cr(nome,val,max,det){ var pc=max?Math.max(0,Math.min(100,val/max*100)):0; return '<div class="pg-c"><div><b>'+nome+'</b><small>'+det+'</small><div class="pg-bar"><i style="width:'+pc.toFixed(0)+'%"></i></div></div><b class="r">'+(val==null?"—":brl(val))+'</b></div>'; }
-  var h='<div class="card pg-tot'+(z?" z":"")+'"><label class="lb">'+(P.atual?"Prévia do período atual":"Período anterior")+'</label><b class="v">'+brl(v.tot)+'</b><p class="sub" style="margin:0">'+esc(P.rot||"")+(z?"":" · de "+brl(1953.73))+'</p></div>';
-  if(z) h+='<div class="pg-av"><b>Não recebe neste período.</b> '+esc(v.nr||"")+'</div>';
-  else if(v.fd&&v.fat<1) h+='<div class="pg-av"><b>Férias em parte do período:</b> '+v.fd+' dia(s). Algumas categorias recebem '+Math.round(v.fat*100)+'% do valor.</div>';
-  if(P.atual) h+='<div class="pg-av" style="background:#eef3fb;border-color:#c9d8f2">Valores parciais: mudam até o dia 20, quando o período fecha.</div>';
-  h+='<div class="card">'
-    +cr("Produtividade",v.prod,500,(v.km!=null?v.km.toLocaleString("pt-BR")+" km de 6.000":"km ainda não informado"))
-    +cr("Apontamentos",v.ap,250,(v.ad?String(v.ad).replace(".",",")+"% de aderência (mín. 90%)":"sem apontamentos"))
-    +cr("Smart Drive",v.sd,250,(v.cat?"Patente "+esc(v.cat):"sem patente"))
-    +cr("Segurança",v.seg,250,(+v.pts?String(v.pts).replace(".",",")+" ponto(s) em tratativas (zera em 30)":"nenhum ponto em tratativas"))
-    +cr("DNA",v.dna,453.73,(v.dn||0)+" DNA(s) contado(s), meta de 2")
-    +cr("Organização",v.org,250,v.org?"ok":"não atingido")+'</div>';
-  h+='<p class="sub centro" style="font-size:13px">Atualizado em '+atT+'. Os valores são conferidos pelo gestor antes do pagamento.</p>';
+  var h='<div class="pg-hero'+(z?" z":"")+'"><div class="g"><svg viewBox="0 0 112 112"><circle class="tr" cx="56" cy="56" r="48"/><circle class="pr" cx="56" cy="56" r="48" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pc)).toFixed(1)+'"/></svg><div><b>'+Math.round(pc*100)+'%</b><small>do máximo</small></div></div>'
+    +'<div class="t"><small>'+(P.atual?"Prévia do período":"Período fechado")+'</small><b>'+brl(z?0:v.tot)+'</b><span>'+esc(P.rot||"")+' · máximo '+brl(MAX)+'</span></div></div>';
+  if(z) h+='<div class="pg-nota r">'+icone("info")+'<div><b>Não recebe neste período.</b> '+esc(v.nr||"")+'</div></div>';
+  else if(v.fd&&v.fat<1) h+='<div class="pg-nota w">'+icone("info")+'<div><b>Férias em parte do período</b> ('+v.fd+' dia(s)): algumas categorias recebem '+Math.round(v.fat*100)+'% do valor.</div></div>';
+  if(P.atual&&!z) h+='<div class="pg-nota">'+icone("relogio")+'<div>Valores parciais: mudam até o dia 20, quando o período fecha. Toque numa categoria para ver os detalhes.</div></div>';
+  h+='<div class="pg-cats">'+PG_CATS.map(function(k){ var val=v[k.k]; var cls=k.k==="sd"&&val==null?"k-mid":kl(+val||0,k.max), pct=Math.max(0,Math.min(100,(+val||0)/k.max*100));
+    return '<button class="pg-cat '+cls+'" data-cat="'+k.k+'"><div class="ci">'+icone(k.ic)+'</div><div class="cx"><b>'+k.nome+'</b><small>'+esc(k.res(v))+'</small><div class="cb"><i style="width:'+pct.toFixed(0)+'%"></i></div></div><div class="cv"><b>'+(val==null?"—":brl(val))+'</b><small>de '+brl(k.max)+'</small></div>'+icone("seta")+'</button>'; }).join("")+'</div>';
+  h+='<p class="pg-rod">Atualizado em '+atT+'. Os valores são conferidos pelo gestor antes do pagamento.</p>';
   c.innerHTML=h;
+  [].forEach.call(c.querySelectorAll(".pg-cat"),function(b){ b.onclick=function(){ abreCat(b.dataset.cat); }; });
+}
+function fechaCat(){ var f=$("sh-f"), s=$("sh"); if(!s) return; f.classList.remove("on"); s.classList.remove("on"); setTimeout(function(){ f.remove(); s.remove(); },260); }
+function abreCat(k){
+  var P=pgPer(); if(!P) return; var v=P.v||{}, K=PG_CATS.filter(function(x){return x.k===k})[0], val=v[k], cls=k==="sd"&&val==null?"k-mid":kl(+val||0,K.max), B="";
+  function big(t,sub){ return '<div class="sh-big"><b>'+t+'</b><span>'+sub+'</span></div>'; }
+  function dica(t){ return '<div class="dica">'+icone("info")+'<div>'+t+'</div></div>'; }
+  if(k==="ap"){
+    var D=v.dias||[], bons=0, ruins=[];
+    D.forEach(function(d){ var p=d[1]?100-d[2]/d[1]*100:100; d.p=p; if(p>=90) bons++; else ruins.push(d); });
+    B+=big(nBR(v.ad,1)+"%","aderência no período · recebe a partir de 90%, inteiro em 100%");
+    if(D.length){
+      B+='<div class="sh-sec">Dia a dia</div><div class="sh-box"><div class="dbar"><div class="ln" style="bottom:90%"><span>90%</span></div>'+D.map(function(d){ var p=Math.max(3,d.p); return '<i title="'+dBR(d[0])+'" style="height:'+p.toFixed(0)+'%;background:'+(d.p>=99.95?"#22a35f":d.p>=90?"#f0a020":"#e05a4b")+'"></i>'; }).join("")+'</div><div class="dlab"><span>'+dBR(D[0][0])+'</span><span>'+dBR(D[D.length-1][0])+'</span></div></div>';
+      B+='<div class="sh-sec">Resumo</div><div class="sh-box"><div class="sh-it"><div class="d"><b>Dias bons</b><small>90% ou mais apontado</small></div>'+tg("ok",bons+" dia(s)")+'</div><div class="sh-it"><div class="d"><b>Dias abaixo de 90%</b><small>onde perdeu valor</small></div>'+tg(ruins.length?"no":"ok",ruins.length+" dia(s)")+'</div></div>';
+      if(ruins.length){ ruins.sort(function(a,b){return a.p-b.p;}); B+='<div class="sh-sec">Onde precisa melhorar</div><div class="sh-box">'+ruins.slice(0,8).map(function(d){ return '<div class="sh-it"><div class="d"><b>'+dBR(d[0])+'</b><small>'+nBR(d[2]/60,1)+' h sem apontamento de '+nBR(d[1]/60,1)+' h de jornada</small></div>'+tg("no",nBR(d.p,0)+"%")+'</div>'; }).join("")+'</div>'; }
+    }
+    B+=dica("Aponte todas as paradas e atividades na macro do caminhão, do início ao fim da jornada. Cada tempo sem apontamento baixa a aderência.");
+  } else if(k==="sd"){
+    var E=[["Bronze",0,"#9a6b3f"],["Prata",83.33,"#7d8794"],["Ouro",166.67,"#c99a06"],["Diamante",250,"#2a7fd4"]], cat=v.cat||"Bronze";
+    B+=big(v.cat?"Patente "+esc(v.cat):"Abaixo de Prata",val==null?"patente ainda não carregada":brl(val)+" nesta categoria");
+    B+='<div class="sh-sec">Escada de patentes</div><div class="esc">'+E.map(function(e){ return '<div class="'+(e[0]===cat?"on":"")+'" style="color:'+e[2]+'"><b>'+e[0]+'</b>'+brl(e[1])+'</div>'; }).join("")+'</div>';
+    B+=dica(cat==="Diamante"?"Parabéns: você está na patente máxima.":"Dirigir sem freadas bruscas, sem excesso de velocidade e sem acelerar forte sobe a sua nota no Smart Drive e leva à próxima patente.");
+  } else if(k==="prod"){
+    var km=v.km, falta=km==null?null:Math.max(0,6000-km);
+    B+=big(km==null?"—":nBR(km)+" km","meta de 6.000 km no período = "+brl(500));
+    if(km!=null){ B+='<div class="sh-box"><div class="cb" style="height:12px;border-radius:9px;background:#e9edf3;overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,km/60).toFixed(0)+'%;background:'+(km>=6000?"#22a35f":"#f0a020")+'"></i></div>'
+      +'<div class="sh-it" style="margin-top:8px"><div class="d"><b>Dias rodados</b></div>'+tg("ok",(v.dop||0)+" dia(s)")+'</div>'
+      +'<div class="sh-it"><div class="d"><b>Média por dia</b></div>'+tg(v.dop&&km/v.dop>=215?"ok":"mid",(v.dop?nBR(km/v.dop):"0")+" km")+'</div>'
+      +'<div class="sh-it"><div class="d"><b>'+(falta?"Falta para a meta":"Meta")+'</b></div>'+tg(falta?"mid":"ok",falta?nBR(falta)+" km":"atingida")+'</div></div>'; }
+    B+=dica("O valor é proporcional: cada 12 km rodados no período valem R$ 1,00, até R$ 500 em 6.000 km. O km vem da telemetria do caminhão.");
+  } else if(k==="dna"){
+    var n=v.dn||0;
+    B+=big(n+" de 2",val?brl(val)+" pelo DNA":"precisa de 2 DNAs aprovados para receber");
+    B+='<div class="slots"><div class="'+(n>=1?"on":"")+'">'+icone("ok")+'</div><div class="'+(n>=2?"on":"")+'">'+icone("ok")+'</div></div>';
+    B+='<div class="sh-box"><div class="sh-it"><div class="d"><b>Faltas injustificadas</b><small>qualquer uma zera o DNA</small></div>'+tg(v.inj?"no":"ok",String(v.inj||0))+'</div><div class="sh-it"><div class="d"><b>Atestados</b><small>cada dia desconta 1/20</small></div>'+tg(v.jus?"mid":"ok",String(v.jus||0))+'</div><div class="sh-it"><div class="d"><b>Dias válidos</b><small>de 20</small></div>'+tg((v.dd||0)>=20?"ok":"mid",nBR(v.dd||0,1).replace(",0",""))+'</div></div>';
+    B+=dica("Veja e lance os seus DNAs na aba DNA. Só contam os aprovados pelo gestor.");
+  } else if(k==="seg"){
+    var pts=+v.pts||0, T=v.tr||[];
+    B+=big(nBR(pts,pts%1?1:0)+" ponto(s)",pts?"cada ponto desconta "+brl(250/30)+" · com 30 pontos zera":"nenhuma tratativa com pontos · valor cheio");
+    B+='<div class="sh-box"><div class="lim"><i style="left:'+Math.min(100,pts/30*100).toFixed(1)+'%"></i><span style="left:'+Math.min(92,Math.max(8,pts/30*100)).toFixed(1)+'%">'+nBR(pts,pts%1?1:0)+' pts</span></div><div class="dlab"><span>0 = '+brl(250)+'</span><span>30 = R$ 0</span></div></div>';
+    if(T.length){ B+='<div class="sh-sec">Tratativas no período</div><div class="sh-box">'+T.map(function(t){ return '<div class="sh-it"><div class="d"><b>'+esc(t.c||"Ocorrência")+'</b><small>'+dBR(t.d)+(t.md?" · "+esc(t.md):"")+(t.gc?" · gestão de consequência":"")+'</small></div>'+tg(t.gc||t.p?"no":"ok",t.p?"−"+nBR(t.p,t.p%1?1:0)+" pts":"0 pts")+'</div>'; }).join("")+'</div>'; }
+    else B+='<div class="sh-box" style="text-align:center;color:#16804a;font-weight:700">Nenhuma tratativa no período. Continue assim!</div>';
+    B+=dica("Excesso de velocidade, uso de celular, cansaço e outros eventos viram tratativas com pontos. Gestão de consequência zera a premiação inteira.");
+  } else {
+    B+=big(v.org?"Em dia":"Não atingido",brl(val||0)+" nesta categoria");
+    B+=dica("Avaliação do gestor sobre a organização e a limpeza do caminhão e do posto de trabalho.");
+  }
+  var f=document.createElement("div"); f.className="sh-fundo"; f.id="sh-f"; f.onclick=fechaCat;
+  var s=document.createElement("div"); s.className="sh"; s.id="sh"; s.setAttribute("role","dialog"); s.setAttribute("aria-label",K.nome);
+  s.innerHTML='<div class="sh-h"><div class="pg-cat '+cls+'" style="all:unset"><div class="ci" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center">'+icone(K.ic)+'</div></div><div class="tt"><b>'+K.nome+'</b><small>'+(val==null?"—":brl(val))+' de '+brl(K.max)+'</small></div><button class="sh-x" aria-label="Fechar">'+icone("x")+'</button></div>'+B;
+  document.body.appendChild(f); document.body.appendChild(s); s.querySelector(".sh-x").onclick=fechaCat;
+  requestAnimationFrame(function(){ f.classList.add("on"); s.classList.add("on"); });
 }
 function carregaPag(){
   if(!eu||!eu.tok||!URL_API||navigator.onLine===false||pagEm) return Promise.resolve();
