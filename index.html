@@ -162,12 +162,13 @@ textarea{min-height:104px;resize:vertical}
 .pg-cat .st{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:2px;background:color-mix(in srgb,var(--kc) 14%,#fff);color:var(--kc)}
 @keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .pg-hero{animation:pgIn .4s cubic-bezier(.2,.8,.2,1) both}
+.sh-h .pg-cat::before{display:none}
 .pg-rod{text-align:center;color:var(--fg3);font-size:12.5px;margin:16px 0 4px}
 /* folha de detalhe */
 .sh-fundo{position:fixed;inset:0;background:#0b1a3355;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:60;opacity:0;transition:opacity .2s;touch-action:none}
 html.trava,html.trava body{overflow:hidden!important;overscroll-behavior:none}.sh-fundo.on{opacity:1}
 .sh{will-change:transform;position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--bg,#f4f6fa);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateY(105%);transition:transform .38s cubic-bezier(.22,1,.36,1),max-height .3s ease,border-radius .3s;padding:0 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
-.sh.on{transform:none}.sh.max{max-height:100vh;border-radius:0}.sh.arr{transition:none}.sh.sai{transition:transform .32s cubic-bezier(.4,0,.9,.6)!important;transform:translateY(105%)!important}
+.sh.on{transform:none}.sh.max{max-height:100vh;height:100vh;border-radius:0}.sh-pega,.sh-h{user-select:none;-webkit-user-select:none}.sh.arr{transition:none}.sh.sai{transition:transform .32s cubic-bezier(.4,0,.9,.6)!important;transform:translateY(105%)!important}
 .sh-pega{position:sticky;top:0;z-index:2;height:26px;margin:0 -16px -6px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;background:inherit}
 .sh-pega::before{content:"";width:46px;height:5px;border-radius:9px;background:#b9c3d1}
 .sh-h{position:sticky;top:20px;background:inherit;padding:10px 0 12px;display:flex;align-items:center;gap:12px;z-index:1}
@@ -704,7 +705,7 @@ function ligaPuxador(s){
   var pg=s.querySelector(".sh-pega"), h=s.querySelector(".sh-h"); var y0=null, dy=0, t0=0;
   function ini(ev){ var p=ev.touches?ev.touches[0]:ev; if(ev.currentTarget===h&&s.scrollTop>0) return; y0=p.clientY; dy=0; t0=Date.now(); s.classList.add("arr"); }
   function mov(ev){ if(y0==null) return; var p=ev.touches?ev.touches[0]:ev; dy=p.clientY-y0; if(dy>0){ s.style.transform="translateY("+dy+"px)"; var f=$("sh-f"); if(f) f.style.opacity=String(Math.max(0,1-dy/400)); } else s.style.transform=""; if(ev.cancelable) ev.preventDefault(); }
-  function fim(){ if(y0==null) return; y0=null; s.classList.remove("arr"); var f=$("sh-f"); if(f) f.style.opacity=""; var rap=Date.now()-t0<250;
+  function fim(){ if(y0==null) return; y0=null; window.__arrastou=Date.now(); s.classList.remove("arr"); var f=$("sh-f"); if(f) f.style.opacity=""; var rap=Date.now()-t0<250;
     if(dy>110||(rap&&dy>40)){ if(s.classList.contains("max")&&dy<260&&!rap){ s.classList.remove("max"); s.style.transform=""; } else fechaCatUI(); }
     else if(dy<-50||(rap&&dy<-20)){ s.classList.add("max"); s.style.transform=""; }
     else s.style.transform=""; }
@@ -801,7 +802,7 @@ function abreCat(k){
     B+=sec("Como funciona")+'<div class="sh-box" style="font-size:14.5px;line-height:1.5">O gestor avalia a <b>organização e a limpeza</b> do caminhão e do seu posto de trabalho no período. Aprovado = <b>'+brl(250)+'</b>; não aprovado = R$ 0.</div>';
     B+=dica(ok?"Continue cuidando do caminhão e do seu posto de trabalho.":"Fale com o seu gestor para saber o que precisa melhorar e recuperar os "+brl(250)+" no próximo período.");
   }
-  var f=document.createElement("div"); f.className="sh-fundo"; f.id="sh-f"; f.onclick=fechaCatUI;
+  var f=document.createElement("div"); f.className="sh-fundo"; f.id="sh-f"; f.onclick=function(){ if(Date.now()-(window.__arrastou||0)<450) return; fechaCatUI(); };
   var s=document.createElement("div"); s.className="sh"; s.id="sh"; s.setAttribute("role","dialog"); s.setAttribute("aria-label",K.nome);
   s.innerHTML='<div class="sh-pega" aria-label="Arraste para cima para ampliar ou para baixo para fechar"></div><div class="sh-h"><div class="pg-cat '+cls+'" style="all:unset"><div class="ci" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center">'+icone(K.ic)+'</div></div><div class="tt"><b>'+K.nome+'</b><small>'+(val==null?"—":brl(val))+' de '+brl(K.max)+'</small></div></div>'+B;
   document.body.appendChild(f); document.body.appendChild(s); ligaPuxador(s); document.documentElement.classList.add("trava");
