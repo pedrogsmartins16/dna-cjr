@@ -688,8 +688,6 @@ function desenhaPag(){
     +'<div class="t"><small>'+(P.atual?"Prévia do período":"Período fechado")+'</small><b>'+brl(z?0:v.tot)+'</b><span>'+esc(P.rot||"")+' · máximo '+brl(MAX)+'</span></div></div>';
   if(z) h+='<div class="pg-nota r">'+icone("info")+'<div><b>Não recebe neste período.</b> '+esc(v.nr||"")+'</div></div>';
   else if(v.fd&&v.fat<1) h+='<div class="pg-nota w">'+icone("info")+'<div><b>Férias em parte do período</b> ('+v.fd+' dia(s)): algumas categorias recebem '+Math.round(v.fat*100)+'% do valor.</div></div>';
-  var CC={ap:"#2a5cb8",sd:"#1ea7d6",prod:"#7b5cd6",dna:"#22a35f",seg:"#f0a020",org:"#e05a8b"};
-  h+='<div class="pg-comp"><h4><span>De onde vem o valor</span><b style="color:var(--fg)">'+brl(z?0:v.tot)+'</b></h4><div class="bar">'+PG_CATS.map(function(k){ var x=z?0:(+v[k.k]||0); return x>0?'<i style="width:'+(x/MAX*100).toFixed(2)+'%;background:'+CC[k.k]+'"></i>':''; }).join("")+'</div><div class="lg">'+PG_CATS.map(function(k){ return '<span><i style="background:'+CC[k.k]+'"></i>'+k.nome+'</span>'; }).join("")+'</div></div>';
   if(P.atual&&!z) h+='<div class="pg-nota">'+icone("relogio")+'<div>Valores parciais: mudam até o dia 20, quando o período fecha. Toque numa categoria para ver os detalhes.</div></div>';
   h+='<div class="pg-cats">'+PG_CATS.map(function(k){ var val=v[k.k]; var cls=k.k==="sd"&&val==null?"k-mid":kl(+val||0,k.max), pct=Math.max(0,Math.min(100,(+val||0)/k.max*100));
     var stt=cls==="k-ok"?"completo":cls==="k-mid"?"parcial":"zerado";
