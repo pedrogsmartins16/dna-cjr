@@ -140,13 +140,37 @@ textarea{min-height:104px;resize:vertical}
 .k-ok .ci{background:#e3f6ec;color:#16804a}.k-ok .cb i{background:#22a35f}
 .k-mid .ci{background:#fff2dc;color:#b46a00}.k-mid .cb i{background:#f0a020}
 .k-no .ci{background:#fdeaea;color:#c0392b}.k-no .cb i{background:#e05a4b}
+.gd{background:linear-gradient(180deg,#fbfcfe,#fff);border-radius:14px;padding:4px 2px 2px}
+.gd-in{height:160px!important;padding-top:22px!important}
+.gd-in::before{content:"90%";position:absolute;left:2px;right:0;bottom:calc(99px);border-top:1.5px dashed #16804a66;font-size:9.5px;font-weight:800;color:#16804a;line-height:0;padding-left:2px;pointer-events:none}
+.gd-c i{box-shadow:inset 0 -2px 0 #0000000f;transition:transform .15s}.gd-c:active i{transform:scaleY(.96)}
+.gd-c.e i{background:repeating-linear-gradient(45deg,#d9e6fb 0 4px,#eef4fd 4px 8px);height:22px;border:1.5px dashed #6f9be0}.gd-c.e em{color:#2a5cb8}
+.gd-c.h i{background:repeating-linear-gradient(45deg,#cfe0fb 0 4px,#e7f0fe 4px 8px);height:22px;border:1.5px solid #2a5cb8;animation:pulsa 1.6s ease-in-out infinite}@keyframes pulsa{50%{opacity:.55}}
+.leg2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:12px}
+.leg2 span{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:7px 9px;font-size:12px;font-weight:700;color:var(--fg2)}
+.leg2 i{width:14px;height:14px;border-radius:4px;flex:none}
+.leg2 small{display:block;font-weight:600;color:var(--fg3);font-size:10.5px}
+.pg-comp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.pg-comp .bar{display:flex;height:14px;border-radius:9px;overflow:hidden;background:#e9edf3;gap:2px}
+.pg-comp .bar i{display:block;height:100%}
+.pg-comp .lg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--fg2);font-weight:700}
+.pg-comp .lg span{display:inline-flex;align-items:center;gap:5px}.pg-comp .lg i{width:9px;height:9px;border-radius:50%}
+.pg-comp h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);display:flex;justify-content:space-between}
+.pg-cat{position:relative;overflow:hidden;animation:pgIn .35s cubic-bezier(.2,.8,.2,1) both}
+.pg-cat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc,#c9d1dd)}
+.pg-cat.k-ok{--kc:#22a35f}.pg-cat.k-mid{--kc:#f0a020}.pg-cat.k-no{--kc:#e05a4b}
+.pg-cat .st{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:2px;background:color-mix(in srgb,var(--kc) 14%,#fff);color:var(--kc)}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pg-hero{animation:pgIn .4s cubic-bezier(.2,.8,.2,1) both}
 .pg-rod{text-align:center;color:var(--fg3);font-size:12.5px;margin:16px 0 4px}
 /* folha de detalhe */
 .sh-fundo{position:fixed;inset:0;background:#0b1a3355;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:60;opacity:0;transition:opacity .2s;touch-action:none}
 html.trava,html.trava body{overflow:hidden!important;overscroll-behavior:none}.sh-fundo.on{opacity:1}
-.sh{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--bg,#f4f6fa);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:0 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
-.sh.on{transform:none}
-.sh-h{position:sticky;top:0;background:inherit;padding:10px 0 12px;display:flex;align-items:center;gap:12px;z-index:1}.sh-h::before{content:"";position:absolute;top:6px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:9px;background:#c9d1dd}
+.sh{will-change:transform;position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--bg,#f4f6fa);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateY(105%);transition:transform .38s cubic-bezier(.22,1,.36,1),max-height .3s ease,border-radius .3s;padding:0 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.sh.on{transform:none}.sh.max{max-height:100vh;border-radius:0}.sh.arr{transition:none}.sh.sai{transition:transform .32s cubic-bezier(.4,0,.9,.6)!important;transform:translateY(105%)!important}
+.sh-pega{position:sticky;top:0;z-index:2;height:26px;margin:0 -16px -6px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;background:inherit}
+.sh-pega::before{content:"";width:46px;height:5px;border-radius:9px;background:#b9c3d1}
+.sh-h{position:sticky;top:20px;background:inherit;padding:10px 0 12px;display:flex;align-items:center;gap:12px;z-index:1}
 .sh-h .ci{margin-top:10px}.sh-h .tt{flex:1;margin-top:10px}.sh-h .tt b{display:block;font-size:18px}.sh-h .tt small{color:var(--fg2);font-size:13px}
 .sh-x{margin-top:10px;border:0;background:#e6ebf2;width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--fg2);display:flex;align-items:center;justify-content:center}
 .sh-big{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;text-align:center}.sh-big b{font-size:32px;display:block;letter-spacing:-.02em}.sh-big span{color:var(--fg2);font-size:13.5px}
@@ -663,22 +687,39 @@ function desenhaPag(){
     +'<div class="t"><small>'+(P.atual?"Prévia do período":"Período fechado")+'</small><b>'+brl(z?0:v.tot)+'</b><span>'+esc(P.rot||"")+' · máximo '+brl(MAX)+'</span></div></div>';
   if(z) h+='<div class="pg-nota r">'+icone("info")+'<div><b>Não recebe neste período.</b> '+esc(v.nr||"")+'</div></div>';
   else if(v.fd&&v.fat<1) h+='<div class="pg-nota w">'+icone("info")+'<div><b>Férias em parte do período</b> ('+v.fd+' dia(s)): algumas categorias recebem '+Math.round(v.fat*100)+'% do valor.</div></div>';
+  var CC={ap:"#2a5cb8",sd:"#1ea7d6",prod:"#7b5cd6",dna:"#22a35f",seg:"#f0a020",org:"#e05a8b"};
+  h+='<div class="pg-comp"><h4><span>De onde vem o valor</span><b style="color:var(--fg)">'+brl(z?0:v.tot)+'</b></h4><div class="bar">'+PG_CATS.map(function(k){ var x=z?0:(+v[k.k]||0); return x>0?'<i style="width:'+(x/MAX*100).toFixed(2)+'%;background:'+CC[k.k]+'"></i>':''; }).join("")+'</div><div class="lg">'+PG_CATS.map(function(k){ return '<span><i style="background:'+CC[k.k]+'"></i>'+k.nome+'</span>'; }).join("")+'</div></div>';
   if(P.atual&&!z) h+='<div class="pg-nota">'+icone("relogio")+'<div>Valores parciais: mudam até o dia 20, quando o período fecha. Toque numa categoria para ver os detalhes.</div></div>';
   h+='<div class="pg-cats">'+PG_CATS.map(function(k){ var val=v[k.k]; var cls=k.k==="sd"&&val==null?"k-mid":kl(+val||0,k.max), pct=Math.max(0,Math.min(100,(+val||0)/k.max*100));
-    return '<button class="pg-cat '+cls+'" data-cat="'+k.k+'"><div class="ci">'+icone(k.ic)+'</div><div class="cx"><b>'+k.nome+'</b><small>'+esc(k.res(v))+'</small><div class="cb"><i style="width:'+pct.toFixed(0)+'%"></i></div></div><div class="cv"><b>'+(val==null?"—":brl(val))+'</b><small>de '+brl(k.max)+'</small></div>'+icone("seta")+'</button>'; }).join("")+'</div>';
+    var stt=cls==="k-ok"?"completo":cls==="k-mid"?"parcial":"zerado";
+    return '<button class="pg-cat '+cls+'" data-cat="'+k.k+'" style="animation-delay:'+(PG_CATS.indexOf(k)*45)+'ms"><div class="ci">'+icone(k.ic)+'</div><div class="cx"><b>'+k.nome+'<span class="st">'+stt+'</span></b><small>'+esc(k.res(v))+'</small><div class="cb"><i style="width:'+pct.toFixed(0)+'%"></i></div></div><div class="cv"><b>'+(val==null?"—":brl(val))+'</b><small>de '+brl(k.max)+'</small></div>'+icone("seta")+'</button>'; }).join("")+'</div>';
   h+='<p class="pg-rod">Atualizado em '+atT+'. Os valores são conferidos pelo gestor antes do pagamento.</p>';
   c.innerHTML=h;
   [].forEach.call(c.querySelectorAll(".pg-cat"),function(b){ b.onclick=function(){ abreCat(b.dataset.cat); }; });
 }
 function fechaCatUI(){ if(history.state&&history.state.dnaSh){ history.back(); } else fechaCat(); }
-function fechaCat(){ var f=$("sh-f"), s=$("sh"); if(!s) return; f.classList.remove("on"); s.classList.remove("on"); document.documentElement.classList.remove("trava"); setTimeout(function(){ f.remove(); s.remove(); },260); }
+function fechaCat(){ var f=$("sh-f"), s=$("sh"); if(!s||s.dataset.saindo) return; s.dataset.saindo=1; f.classList.remove("on"); s.classList.remove("arr"); s.style.transform=""; s.classList.add("sai"); document.documentElement.classList.remove("trava"); setTimeout(function(){ f.remove(); s.remove(); },340); }
+// 18/12: puxador — arrastar para cima maximiza, para baixo diminui / fecha
+function ligaPuxador(s){
+  var pg=s.querySelector(".sh-pega"), h=s.querySelector(".sh-h"); var y0=null, dy=0, t0=0;
+  function ini(ev){ var p=ev.touches?ev.touches[0]:ev; if(ev.currentTarget===h&&s.scrollTop>0) return; y0=p.clientY; dy=0; t0=Date.now(); s.classList.add("arr"); }
+  function mov(ev){ if(y0==null) return; var p=ev.touches?ev.touches[0]:ev; dy=p.clientY-y0; if(dy>0){ s.style.transform="translateY("+dy+"px)"; var f=$("sh-f"); if(f) f.style.opacity=String(Math.max(0,1-dy/400)); } else s.style.transform=""; if(ev.cancelable) ev.preventDefault(); }
+  function fim(){ if(y0==null) return; y0=null; s.classList.remove("arr"); var f=$("sh-f"); if(f) f.style.opacity=""; var rap=Date.now()-t0<250;
+    if(dy>110||(rap&&dy>40)){ if(s.classList.contains("max")&&dy<260&&!rap){ s.classList.remove("max"); s.style.transform=""; } else fechaCatUI(); }
+    else if(dy<-50||(rap&&dy<-20)){ s.classList.add("max"); s.style.transform=""; }
+    else s.style.transform=""; }
+  [pg,h].forEach(function(el){ if(!el) return; el.addEventListener("touchstart",ini,{passive:true}); el.addEventListener("touchmove",mov,{passive:false}); el.addEventListener("touchend",fim); el.addEventListener("mousedown",function(e){ini(e); var mm=function(e2){mov(e2)}, uu=function(){fim();document.removeEventListener("mousemove",mm);document.removeEventListener("mouseup",uu)}; document.addEventListener("mousemove",mm); document.addEventListener("mouseup",uu);}); });
+}
 function diaDet(v,d){
   var el=$("dia-p"); if(!el) return; var x=(v.dias||[]).filter(function(z){return z[0]===d;})[0], dt=new Date(d+"T12:00:00"), tit=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"][dt.getDay()]+", "+dBR(d);
-  if(!x){ el.innerHTML='<div class="dia-p"><h5>'+tit+tg("ok","folga")+'</h5><p class="sub" style="margin:0">Sem jornada neste dia.</p></div>'; return; }
+  if(!x){ var ED={}; ((v.es&&v.es.w)||[]).forEach(function(z){ ED[z[0]]=z[1]; }); var hj=isoD(new Date());
+    if(ED[d]) el.innerHTML='<div class="dia-p"><h5>'+tit+tg("mid",d===hj?"hoje":ED[d]+"º dia da escala")+'</h5><p class="sub" style="margin:0">'+(d===hj?'Dia de trabalho pela sua escala '+esc(v.es.t)+' ('+ED[d]+'º dia). A jornada de hoje aparece aqui quando for apontada.':'Dia de trabalho pela escala '+esc(v.es.t)+' ('+ED[d]+'º dia), mas sem jornada registrada.')+'</p></div>';
+    else el.innerHTML='<div class="dia-p"><h5>'+tit+tg("ok","folga")+'</h5><p class="sub" style="margin:0">'+(v.es?'Folga pela sua escala '+esc(v.es.t)+'.':'Sem jornada neste dia.')+'</p></div>';
+    return; }
   var pc=x[1]?Math.max(0,Math.min(100,100-x[2]/x[1]*100)):100, O=(v.oc||[]).filter(function(o){return o[0]===d;});
   var h='<div class="dia-p"><h5>'+tit+tg(pc>=90?"ok":pc>=75?"mid":"no",Math.floor(pc)+"%")+'</h5>'
     +'<div class="ex" style="margin-bottom:8px"><span>Jornada</span><b>'+hm(x[1])+'</b><span>Sem apontar</span><b style="color:'+(x[2]?"#c0392b":"#16804a")+'">'+(x[2]?hm(x[2]):"nada")+'</b></div>';
-  if(O.length) h+=O.map(function(o){ return '<div class="oc"><span class="hr">'+esc(o[1])+'<small>'+hm(o[2])+'</small></span><div>'+(o[4]||o[5]?'Depois de <b>'+esc(titulo(o[4]||"início"))+'</b>'+(o[5]?', antes de <b>'+esc(titulo(o[5]))+'</b>':''):'Ciclo não identificado')+'<small>'+(o[3]?"Caminhão "+esc(o[3]):"")+'</small></div></div>'; }).join("");
+  if(O.length) h+=O.map(function(o){ return '<div class="oc"><span class="hr">'+esc(o[1])+'<small>'+hm(o[2])+'</small></span><div>'+(o[4]&&o[5]?'Entre <b>'+esc(titulo(o[4]))+'</b> e <b>'+esc(titulo(o[5]))+'</b>':o[4]?'Depois de <b>'+esc(titulo(o[4]))+'</b> (fim da jornada)':o[5]?'No começo da jornada, antes de <b>'+esc(titulo(o[5]))+'</b>':'Jornada sem nenhum apontamento')+'<small>'+(o[3]?"Caminhão "+esc(o[3]):"")+'</small></div></div>'; }).join("");
   else if(x[2]) h+='<p class="sub" style="margin:0;font-size:13px">Pequenos intervalos sem apontar (menos de 1 min cada).</p>';
   else h+='<p class="sub" style="margin:0;color:#16804a;font-weight:700">Dia perfeito: tudo apontado!</p>';
   el.innerHTML=h+'</div>';
@@ -710,17 +751,18 @@ function abreCat(k){
   if(k==="ap"){
     var D={}; (v.dias||[]).forEach(function(d){ D[d[0]]=d; });
     var ini=perIni(P.per), fim=P.per+"-20", hj=isoD(new Date()); if(fim>hj) fim=hj;
-    var cols="", xs="", nT=0, nB=0, nF=0;
+    var cols="", xs="", nT=0, nB=0, nF=0, ES={}; ((v.es&&v.es.w)||[]).forEach(function(z){ ES[z[0]]=z[1]; });
     for(var d=ini; d<=fim; d=maisDia(d,1)){
       var x=D[d], dt=new Date(d+"T12:00:00"), lab='<span><b>'+d.slice(8)+'</b>'+SEM[dt.getDay()]+'</span>';
-      if(!x){ nF++; cols+='<div class="gd-c f" data-d="'+d+'"><em>folga</em><i></i></div>'; }
+      if(!x&&ES[d]){ cols+='<div class="gd-c '+(d===hj?"h":"e")+'" data-d="'+d+'"><em>'+(d===hj?"hoje":ES[d]+"º dia")+'</em><i></i></div>'; }
+      else if(!x){ nF++; cols+='<div class="gd-c f" data-d="'+d+'"><em>folga</em><i></i></div>'; }
       else { var pc=x[1]?Math.max(0,Math.min(100,100-x[2]/x[1]*100)):100, cor=pc>=99.95?"#22a35f":pc>=90?"#7cc49a":pc>=75?"#f0a020":"#e05a4b"; nT++; if(pc>=90) nB++;
         cols+='<div class="gd-c" data-d="'+d+'"><em style="color:'+cor+'">'+Math.floor(pc)+'%</em><i style="height:'+Math.max(4,pc*1.1).toFixed(0)+'px;background:'+cor+'"></i></div>'; }
       xs+=lab;
     }
     B+='<div class="av3"><div><b style="color:'+(v.ad>=90?"#16804a":"#c0392b")+'">'+nBR(v.ad,1)+'%</b><small>aderência</small></div><div><b>'+nB+'<span style="font-size:14px;color:var(--fg3)">/'+nT+'</span></b><small>dias na meta</small></div><div><b>'+nF+'</b><small>dias de folga</small></div></div>';
     B+=sec("Dia a dia")+'<div class="sh-box"><div class="gd"><div class="gd-in">'+cols+'</div><div class="gd-x">'+xs+'</div></div>'
-      +'<div class="leg"><span><i style="background:#22a35f"></i>100%</span><span><i style="background:#7cc49a"></i>90 a 99%</span><span><i style="background:#f0a020"></i>75 a 89%</span><span><i style="background:#e05a4b"></i>abaixo de 75%</span><span><i style="background:#e3e8ef"></i>folga</span></div><p class="sub centro" style="font-size:12.5px;margin:8px 0 0">Toque num dia para ver o detalhe.</p><div id="dia-p"></div></div>';
+      +'<div class="leg2"><span><i style="background:#22a35f"></i><div>100%<small>tudo apontado</small></div></span><span><i style="background:#7cc49a"></i><div>90 a 99%<small>na meta</small></div></span><span><i style="background:#f0a020"></i><div>75 a 89%<small>abaixo da meta</small></div></span><span><i style="background:#e05a4b"></i><div>Abaixo de 75%<small>muito abaixo</small></div></span><span><i style="background:repeating-linear-gradient(45deg,#d9e6fb 0 3px,#eef4fd 3px 6px);border:1.5px dashed #6f9be0"></i><div>Dia de escala<small>'+(v.es?esc(v.es.t)+" · sem jornada ainda":"sem jornada")+'</small></div></span><span><i style="background:repeating-linear-gradient(45deg,#e3e8ef 0 3px,#f2f4f8 3px 6px)"></i><div>Folga<small>pela escala</small></div></span></div><p class="sub centro" style="font-size:12.5px;margin:10px 0 0">Linha tracejada = meta de 90%. Toque num dia para ver o detalhe.</p><div id="dia-p"></div></div>';
     if(v.av) B+=v.av;
     B+=dica("<b>Como funciona:</b> até 90% de aderência não recebe; de 90% a 100% o valor sobe aos poucos até "+brl(250)+". Exemplo: 95% = "+brl(125)+".");
   } else if(k==="sd"){
@@ -761,8 +803,8 @@ function abreCat(k){
   }
   var f=document.createElement("div"); f.className="sh-fundo"; f.id="sh-f"; f.onclick=fechaCatUI;
   var s=document.createElement("div"); s.className="sh"; s.id="sh"; s.setAttribute("role","dialog"); s.setAttribute("aria-label",K.nome);
-  s.innerHTML='<div class="sh-h"><div class="pg-cat '+cls+'" style="all:unset"><div class="ci" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center">'+icone(K.ic)+'</div></div><div class="tt"><b>'+K.nome+'</b><small>'+(val==null?"—":brl(val))+' de '+brl(K.max)+'</small></div><button class="sh-x" aria-label="Fechar">'+icone("x")+'</button></div>'+B;
-  document.body.appendChild(f); document.body.appendChild(s); s.querySelector(".sh-x").onclick=fechaCatUI; document.documentElement.classList.add("trava");
+  s.innerHTML='<div class="sh-pega" aria-label="Arraste para cima para ampliar ou para baixo para fechar"></div><div class="sh-h"><div class="pg-cat '+cls+'" style="all:unset"><div class="ci" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center">'+icone(K.ic)+'</div></div><div class="tt"><b>'+K.nome+'</b><small>'+(val==null?"—":brl(val))+' de '+brl(K.max)+'</small></div></div>'+B;
+  document.body.appendChild(f); document.body.appendChild(s); ligaPuxador(s); document.documentElement.classList.add("trava");
   var g=s.querySelector(".gd"); if(g) g.scrollLeft=g.scrollWidth;
   if(k==="ap") [].forEach.call(s.querySelectorAll(".gd-c"),function(c){ c.onclick=function(){ [].forEach.call(s.querySelectorAll(".gd-c.sel"),function(z){z.classList.remove("sel");}); c.classList.add("sel"); diaDet(v,c.dataset.d); }; });
   try{ history.pushState({dnaSh:1},""); }catch(e){}
