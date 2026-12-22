@@ -1,7 +1,7 @@
 {
-  "name": "DNA · De Olho na Área",
-  "short_name": "DNA",
-  "description": "Registro de DNA (De Olho na Área) da CJR Florestal, funciona sem internet.",
+  "name": "Painel do Motorista",
+  "short_name": "Motorista",
+  "description": "Aplicativo do motorista da CJR Florestal: DNA e premiação. Funciona sem internet.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
