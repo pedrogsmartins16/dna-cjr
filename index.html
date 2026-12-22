@@ -201,6 +201,18 @@ html.trava,html.trava body{overflow:hidden!important;overscroll-behavior:none}.s
 .centro{text-align:center}
 .inst{position:relative;padding-right:46px;background:linear-gradient(135deg,#eef3fc,#fff)}.inst .x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:26px;color:var(--fg3);cursor:pointer;width:38px;height:38px}
 @media (min-width:700px){main{padding-top:28px}}
+/* documentos aguardando a assinatura do motorista (Segurança) */
+.as{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
+.as-t{background:var(--navy);color:#fff;padding:12px 16px}.as-t b{display:block;font-size:17px;line-height:1.25}.as-t span{display:block;font-size:14px;line-height:1.35;opacity:.88;margin-top:2px}
+.as-t .as-av{margin-top:6px;opacity:1;font-weight:700;color:#ffd27a}
+.as-i{display:flex;align-items:center;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.as-p{flex:none;width:42px;height:42px;box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;border:5px solid #d92b33;background:#fff;color:#14213d;font-weight:800;font-size:16px;letter-spacing:-.03em}.as-p.c{border:0;background:var(--bg);color:var(--navy)}.as-p svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.as-x{flex:1;min-width:0}.as-x b{display:block;font-size:15.5px;line-height:1.25}.as-x small{display:block;font-size:13px;color:var(--fg2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-m{flex:none;font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;background:#e8eefb;color:var(--navy)}.as-m.adv{background:var(--warnbg);color:#9a5b00}.as-m.sus{background:var(--redbg);color:var(--red)}
+.as-d{flex:none;text-align:right}.as-d small{display:block;margin-top:3px;font-size:12px;font-weight:700;color:#9a5b00}.as-o{padding:8px 16px;border-top:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700;color:var(--fg2)}
+.pts i.w{background:#ffc247;border-color:#e09a10}
+.as-r{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}.as-r b{text-align:right}.as-r .w{color:#9a5b00;font-weight:800}
+.pg-cat .ci{position:relative}.pg-cat .as-n{position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;box-sizing:border-box;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font:800 12px/21px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--card)}
 </style>
 </head>
 <body>
@@ -238,7 +250,7 @@ html.trava,html.trava body{overflow:hidden!important;overscroll-behavior:none}.s
 </header>
 <main>
   <div id="inst" class="card inst" hidden><b>Use sem internet</b><p class="sub" style="margin:4px 0 0" id="inst-txt"></p><button class="x" id="inst-x" aria-label="Fechar">×</button></div>
-  <div id="avisos" class="card inst" hidden><b>Ative os avisos</b><p class="sub" style="margin:4px 0 0">Receba um lembrete antes de o período fechar. O aviso também envia sozinho os DNAs que ficaram guardados no celular, mesmo com o aplicativo fechado.<br><button class="btn" id="avisos-go" type="button" style="margin-top:8px;min-height:50px;font-size:16.5px">Ativar avisos</button></p></div>
+  <div id="avisos" class="card inst" hidden><b>Ative os avisos</b><p class="sub" style="margin:4px 0 0">Receba um lembrete antes de o período fechar e quando houver documento para assinar. O aviso também envia sozinho os DNAs que ficaram guardados no celular, mesmo com o aplicativo fechado.<br><button class="btn" id="avisos-go" type="button" style="margin-top:8px;min-height:50px;font-size:16.5px">Ativar avisos</button></p></div>
 
   <section id="s-conf" hidden>
     <div class="card"><h1>Formulário ainda não configurado</h1><p class="sub">Peça ao responsável para colocar o endereço do servidor no arquivo config.js.</p></div>
@@ -527,7 +539,7 @@ function assinaPush(pedir){   // pedir=true: veio do toque no botão (aí pode p
   var perm=Notification.permission, p=perm==="granted"?Promise.resolve("granted"):((pedir&&perm!=="denied")?Promise.resolve(Notification.requestPermission()):Promise.resolve(perm));
   return p.then(function(r){ desenhaAviso();   /* respondeu (permitiu ou negou): o cartão some na hora, sem esperar o servidor */ if(r!=="granted") return false;
     return navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription().then(function(s){ return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)}); }); })
-      .then(function(s){ var j=s.toJSON(), marca=eu.k+"|"+j.endpoint; return kvGet("pushOk").then(function(m){ if(m===marca) return true;
+      .then(function(s){ var j=s.toJSON(), marca="r2|"+eu.k+"|"+j.endpoint; return kvGet("pushOk").then(function(m){ if(m===marca) return true;
         return api("POST",null,{acao:"push",k:eu.k,tok:eu.tok,sub:j}).then(function(r){ if(r&&r.ok){ kvSet("pushOk",marca); return true; } return false; }); }); });
   }).catch(function(){ return false; }).then(function(ok){ desenhaAviso(); return ok; });
 }
@@ -690,8 +702,8 @@ function desenhaPag(){
   else if(v.fd&&v.fat<1) h+='<div class="pg-nota w">'+icone("info")+'<div><b>Férias em parte do período</b> ('+v.fd+' dia(s)): algumas categorias recebem '+Math.round(v.fat*100)+'% do valor.</div></div>';
   if(P.atual&&!z) h+='<div class="pg-nota">'+icone("relogio")+'<div>Valores parciais: mudam até o dia 20, quando o período fecha. Toque numa categoria para ver os detalhes.</div></div>';
   h+='<div class="pg-cats">'+PG_CATS.map(function(k){ var val=v[k.k]; var cls=k.k==="sd"&&val==null?"k-mid":kl(+val||0,k.max), pct=Math.max(0,Math.min(100,(+val||0)/k.max*100));
-    var stt=cls==="k-ok"?"completo":cls==="k-mid"?"parcial":"zerado";
-    return '<button class="pg-cat '+cls+'" data-cat="'+k.k+'" style="animation-delay:'+(PG_CATS.indexOf(k)*45)+'ms"><div class="ci">'+icone(k.ic)+'</div><div class="cx"><b>'+k.nome+'<span class="st">'+stt+'</span></b><small>'+esc(k.res(v))+'</small><div class="cb"><i style="width:'+pct.toFixed(0)+'%"></i></div></div><div class="cv"><b>'+(val==null?"—":brl(val))+'</b><small>de '+brl(k.max)+'</small></div>'+icone("seta")+'</button>'; }).join("")+'</div>';
+    var nA=k.k==="seg"&&v.pend?v.pend.length:0, stt=cls==="k-ok"?"completo":cls==="k-mid"?"parcial":"zerado";
+    return '<button class="pg-cat '+cls+'" data-cat="'+k.k+'" style="animation-delay:'+(PG_CATS.indexOf(k)*45)+'ms"><div class="ci">'+icone(k.ic)+(nA?'<span class="as-n">'+nA+'</span>':"")+'</div><div class="cx"><b>'+k.nome+'<span class="st">'+stt+'</span></b><small>'+esc(nA?nA+" para assinar":k.res(v))+'</small><div class="cb"><i style="width:'+pct.toFixed(0)+'%"></i></div></div><div class="cv"><b>'+(val==null?"—":brl(val))+'</b><small>de '+brl(k.max)+'</small></div>'+icone("seta")+'</button>'; }).join("")+'</div>';
   h+='<p class="pg-rod">Atualizado em '+atT+'. Os valores são conferidos pelo gestor antes do pagamento.</p>';
   c.innerHTML=h;
   [].forEach.call(c.querySelectorAll(".pg-cat"),function(b){ b.onclick=function(){ abreCat(b.dataset.cat); }; });
@@ -743,6 +755,20 @@ function perIni(per){ var a=String(per).split("-"), y=+a[0], m=+a[1]-1; if(m<1){
 function maisDia(iso,n){ var d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return isoD(d); }
 var SEM=["dom","seg","ter","qua","qui","sex","sáb"];
 var PATC={Diamante:["#1ea7d6","#7fd6f2"],Ouro:["#c99a06","#f5d258"],Prata:["#7d8a99","#c9d1da"],Bronze:["#a2602f","#dba47a"]};
+/* documentos do motorista que esperam a assinatura (v.pend vem do banco: só os dele) — uma linha por documento, a placa mostra o limite */
+function asDoPer(L,per){ var a=perIni(per), b=per+"-20"; return (L||[]).filter(function(t){ return t.d>=a&&t.d<=b; }); }
+var AS_DESDE="2027-01";   // a partir do período que fecha em 20/01/2027 o documento sem assinatura também desconta no fechamento
+function asBloco(L,per,fechou){
+  if(!L||!L.length) return "";
+  return '<div class="as"><div class="as-t"><b>'+(L.length>1?L.length+" documentos":"1 documento")+' para assinar</b><span>Procure a equipe de monitoramento para assinar.</span>'+(asDoPer(L,per).length&&per>=AS_DESDE?'<span class="as-av">'+(fechou?"O período fechou: o desconto já foi considerado.":"Se não assinar, o desconto será considerado no final do período.")+'</span>':"")+'</div>'+(function(){ var A=asDoPer(L,per), B=L.filter(function(t){ return A.indexOf(t)<0; }); return A.map(asItem).join("")+(B.length?'<div class="as-o">De outro período (não mexe nos pontos acima)</div>'+B.map(asItem).join(""):""); })()+'</div>';
+}
+function asItem(t){
+    var md=(t.cam||t.tp==="acumulada"||t.ac)?(t.md||"orientacao"):t.tp, O=t.oc||[], n=O.length, x=t;
+    if(!t.cam) O.forEach(function(o){ if(x===t&&t.vm==null||(+o.vm-+o.li)>(+x.vm-+x.li)) x=o; });   // várias no dia: mostra a que mais passou do limite
+    var rot=t.cam&&t.tp==="OUT"?"Relato":({orientacao:"Orientação",advertencia:"Advertência",suspensao:"Suspensão"})[md]||"Orientação", zn=x.zn||t.zn;
+    return '<div class="as-i">'+(t.cam||x.li==null?'<div class="as-p c"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="10" rx="2.5"/><path d="m15.5 11 6-3.2v8.4l-6-3.2"/></svg></div>':'<div class="as-p" role="img" aria-label="Limite '+Math.round(+x.li)+'">'+Math.round(+x.li)+'</div>')
+      +'<div class="as-x"><b>'+(t.cam?esc(t.tp==="OUT"?"Relato do Condutor":t.tp||"Câmera"):x.vm==null?"Excesso de velocidade":"Passou a "+Math.round(+x.vm)+" km/h")+'</b><small>'+dBR(t.d)+(n>1?" · "+n+" vezes no dia":"")+(zn?" · "+esc(titulo(zn)):t.fr?" · "+esc(t.fr):"")+'</small></div><div class="as-d"><span class="as-m'+(md==="advertencia"?" adv":md==="suspensao"?" sus":"")+'">'+rot+'</span>'+(t.gc?'<small>zera tudo</small>':+t.p?'<small>'+nBR(t.p)+(+t.p>1?" pontos":" ponto")+'</small>':"")+'</div></div>';
+}
 function abreCat(k){
   var P=pgPer(); if(!P) return; var v=P.v||{}, K=PG_CATS.filter(function(x){return x.k===k})[0], val=v[k], cls=k==="sd"&&val==null?"k-mid":kl(+val||0,K.max), B="";
   function sec(t){ return '<div class="sh-sec">'+t+'</div>'; }
@@ -789,11 +815,13 @@ function abreCat(k){
     B+=dica(n<2?"Faltam <b>"+(2-n)+" DNA(s)</b> para receber. Lance na aba DNA: só contam os aprovados pelo gestor.":v.inj?"Uma falta injustificada zera o DNA do período.":"Meta cumprida! Cada dia de atestado desconta 1/20 do valor.");
   } else if(k==="seg"){
     var pts=Math.round(+v.pts||0), T=v.tr||[], gc=T.some(function(t){return t.gc;});
-    B+='<div class="av3"><div><b style="color:'+(pts?"#c0392b":"#16804a")+'">'+pts+'</b><small>pontos perdidos</small></div><div><b>'+T.length+'</b><small>tratativas</small></div><div><b style="color:#16804a">'+brl(val||0).replace(",00","")+'</b><small>você recebe</small></div></div>';
-    B+=sec("Seus 30 pontos")+'<div class="sh-box"><div class="pts">'+Array.apply(null,Array(30)).map(function(_,i){return '<i class="'+(i<pts?"p":"")+'"></i>';}).join("")+'</div><div class="leg"><span><i style="background:#e3f6ec;border:1px solid #bfe8d1"></i>ponto que você ainda tem</span><span><i style="background:#e05a4b"></i>ponto perdido</span></div></div>';
-    if(T.length) B+=sec("Tratativas no período")+'<div class="sh-box">'+T.map(function(t){ return '<div class="sh-it"><div class="d"><b>'+esc(t.c||"Ocorrência")+'</b><small>'+dBR(t.d)+(t.md?" · "+esc(t.md):"")+(t.gc?" · gestão de consequência":"")+'</small></div>'+tg(t.gc||t.p?"no":"ok",t.p?"−"+nBR(t.p,t.p%1?1:0)+" pts":"0 pts")+'</div>'; }).join("")+'</div>';
-    else B+='<div class="sh-box" style="text-align:center;color:#16804a;font-weight:700">Nenhuma tratativa no período. Continue assim!</div>';
-    B+=sec("Como funciona")+'<div class="sh-box" style="font-size:14.5px;line-height:1.5">Você começa o período com <b>'+brl(250)+'</b> e <b>30 pontos</b>. Cada evento de risco que vira tratativa (excesso de velocidade, celular, cansaço…) <b>tira pontos</b>, e cada ponto vale '+brl(250/30)+'. Se perder os 30, a Segurança fica zerada.<br><br><b style="color:#c0392b">Gestão de consequência</b> zera a premiação inteira do período'+(gc?" (aconteceu neste período)":"")+'.</div>';
+    var PA=v.sa?[]:asDoPer(v.pend,P.per), pp=PA.reduce(function(a,t){ return a+(+t.p||0); },0), pgc=PA.some(function(t){ return t.gc; }), dep=v.sp||pgc?0:Math.min(+val||0,Math.round(250*Math.max(0,30-(+v.pts||0)-pp)/30*(v.fat==null?1:+v.fat)*100)/100);
+    B+='<div class="av3"><div><b style="color:'+(pts?"#c0392b":"#16804a")+'">'+pts+'</b><small>pontos perdidos</small></div><div>'+(PA.length?'<b style="color:#b86e00">'+nBR(pp)+'</b><small>pontos a assinar</small>':'<b>'+T.length+'</b><small>tratativas</small>')+'</div><div><b style="color:#16804a">'+brl(val||0).replace(",00","")+'</b><small>'+(PA.length?"valor hoje":"você recebe")+'</small></div></div>';
+    B+=sec("Seus 30 pontos")+'<div class="sh-box"><div class="pts">'+Array.apply(null,Array(30)).map(function(_,i){return '<i class="'+(i<pts?"p":i<pts+pp?"w":"")+'"></i>';}).join("")+'</div><div class="leg"><span><i style="background:#e3f6ec;border:1px solid #bfe8d1"></i>ponto que você ainda tem</span><span><i style="background:#e05a4b"></i>ponto perdido</span>'+(PA.length?'<span><i style="background:#ffc247;border:1px solid #e09a10"></i>parcial: falta assinar</span>':"")+'</div>'+(PA.length?'<div class="as-r"><span>Hoje</span><b>'+brl(val||0)+'</b><span class="w">Depois das assinaturas</span><b class="w">'+brl(dep)+'</b></div>'+(pgc?'<p class="sub" style="margin:8px 0 0;font-size:13px">Há uma gestão de consequência para assinar: ela zera a premiação inteira do período.</p>':""):"")+'</div>';
+    if(T.length) B+=sec("Tratativas no período")+'<div class="sh-box">'+T.map(function(t){ return '<div class="sh-it"><div class="d"><b>'+esc(t.c||"Ocorrência")+'</b><small>'+dBR(t.d)+(t.md?" · "+esc(t.md):"")+(t.gc?" · gestão de consequência":"")+(t.sa?" · sem assinatura":"")+'</small></div>'+tg(t.gc||t.p?"no":"ok",t.p?"−"+nBR(t.p,t.p%1?1:0)+" pts":"0 pts")+'</div>'; }).join("")+'</div>';
+    else if(!(v.pend&&v.pend.length)) B+='<div class="sh-box" style="text-align:center;color:#16804a;font-weight:700">Nenhuma tratativa no período. Continue assim!</div>';
+    B+=asBloco(v.pend,P.per,!!v.sa);
+    B+=sec("Como funciona")+'<div class="sh-box" style="font-size:14.5px;line-height:1.5"><b>É preciso assinar os documentos.</b> Toda tratativa precisa da sua assinatura: procure a <b>equipe de monitoramento</b> para assinar os que estão pendentes.'+(P.per>=AS_DESDE?' <b style="color:#c0392b">Se não assinar, o desconto será considerado do mesmo jeito no final do período.</b>':"")+'<br><br>Os pontos em <b style="color:#b86e00">amarelo</b> são parciais: já mostram como vai ficar depois das assinaturas.<br><br>Você começa o período com <b>'+brl(250)+'</b> e <b>30 pontos</b>. Cada evento de risco que vira tratativa (excesso de velocidade, celular, cansaço…) <b>tira pontos</b>, e cada ponto vale '+brl(250/30)+'. Se perder os 30, a Segurança fica zerada.<br><br><b style="color:#c0392b">Gestão de consequência</b> zera a premiação inteira do período'+(gc?" (aconteceu neste período)":"")+'.</div>';
   } else {
     var ok=!!v.org;
     B+='<div class="org" style="background:linear-gradient(135deg,'+(ok?"#1c9a58,#36c27a":"#c0392b,#e66a5c")+')">'+icone(ok?"ok":"x")+'<b>'+(ok?"Aprovado":"Não aprovado")+'</b><span>'+brl(val||0)+' de '+brl(250)+'</span></div>';
@@ -813,6 +841,12 @@ function carregaPag(){
   if(!eu||!eu.tok||!URL_API||navigator.onLine===false||pagEm) return Promise.resolve();
   pagEm=true;
   return api("GET",{acao:"premio",k:eu.k,tok:eu.tok}).then(function(r){ if(r&&r.ok){ pagD={per:r.per||[]}; kvSet("pag-"+eu.k,pagD); } }).catch(function(){}).then(function(){ pagEm=false; if(tela==="pag") desenhaPag(); });
+}
+/* aviso "documento para assinar": abre direto na Segurança, no período em que há pendência */
+function abreAssinar(){
+  if(!eu||!eu.tok||$("sh")) return;
+  pagSel=""; abrePag(); var n=0, t=setInterval(function(){ if(++n>40||tela!=="pag"){ clearInterval(t); return; } if(pagEm||!pagD) return; clearInterval(t);
+    var L=pagD.per||[], c=L.filter(function(x){ return asDoPer((x.v||{}).pend,x.per).length; })[0]||L[0]; if(!c||$("sh")) return; pagSel=c.per; desenhaPag(); abreCat("seg"); },250);
 }
 function abrePag(){ if(!eu||!eu.tok){ mostra("quem"); return; }
   if(!pagD){ var k0=eu.k; kvGet("pag-"+k0).then(function(v){ if(v&&!pagD&&eu&&eu.k===k0){ pagD=v; if(tela==="pag") desenhaPag(); } }).catch(function(){}); }
@@ -890,7 +924,7 @@ function inicia(){
     // atualização na hora: confere se há versão nova ao abrir e sempre que o app volta para a frente; quando a versão nova assume, recarrega sozinho
     var tinha=!!navigator.serviceWorker.controller, recarregou=false;
     navigator.serviceWorker.addEventListener("controllerchange",function(){ if(!tinha){ tinha=true; return; } if(recarregou) return; recarregou=true; location.reload(); });
-    navigator.serviceWorker.addEventListener("message",function(ev){ if(ev.data&&ev.data.dna==="enviado") filaTodos().then(function(L){ fila=L||[]; desenhaFila(); if(tela==="form"||tela==="ok") desenhaLista(); }); });
+    navigator.serviceWorker.addEventListener("message",function(ev){ if(ev.data&&ev.data.ir==="seg"){ abreAssinar(); return; } if(ev.data&&ev.data.dna==="enviado") filaTodos().then(function(L){ fila=L||[]; desenhaFila(); if(tela==="form"||tela==="ok") desenhaLista(); }); });
     navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){
       var confere=function(){ try{ reg.update(); }catch(e){} };
       confere(); document.addEventListener("visibilitychange",function(){ if(!document.hidden) confere(); }); setInterval(confere,5*60*1000);
@@ -908,7 +942,7 @@ function inicia(){
       // (a página de instalação guarda o código do link em dna-c: no Android o aplicativo instalado usa o mesmo armazenamento do navegador)
       try{ var cp=new URLSearchParams(location.search).get("c")||localStorage.getItem("dna-c"); if(cp){ $("cod").value=cp; try{ history.replaceState(null,"",location.pathname); }catch(e){} $("cod-ok").click(); } }catch(e){}
       return; }
-    if(eu){ if(!sel.fab&&eu.f&&FAB[eu.f]) sel.fab=eu.f; desenhaForm(); mostra("form"); }
+    if(eu){ if(!sel.fab&&eu.f&&FAB[eu.f]) sel.fab=eu.f; desenhaForm(); mostra("form"); if(/[?&]ir=seg/.test(location.search)){ try{ history.replaceState(history.state,"",location.pathname); }catch(e){} abreAssinar(); } }
     else { mostra("quem"); desenhaBusca(); $("q").focus(); }
     confereSenha();
     carregaNomes().then(function(m){ if(tela==="form") desenhaForm(); if(tela==="quem") desenhaBusca(); carregaFotos(); return sincronizar(); });
