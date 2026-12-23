@@ -42,6 +42,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--navy3);box-shadow:0 0
 textarea{min-height:104px;resize:vertical}
 .err{color:var(--red);font-size:14.5px;margin-top:7px;font-weight:600}
 .campo{margin-bottom:18px}
+.lb .opc{font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg3);font-size:13px;margin-left:6px}
+.evs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}.evs:empty{display:none}
+.ev{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}.ev img{width:100%;height:100%;object-fit:cover;display:block}
+.ev button{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(20,33,61,.75);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}.ev button .ico{width:16px;height:16px}
+.ev-add{position:relative;min-height:52px;font-size:16px;cursor:pointer}.ev-add input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:54px;padding:10px 12px;font-weight:700;color:var(--fg);cursor:pointer;text-align:center;line-height:1.2;transition:all .15s}
 .opt[aria-pressed=true]{border-color:var(--navy);background:linear-gradient(135deg,var(--navy3),var(--navy));color:#fff;box-shadow:0 4px 12px rgba(27,58,115,.3)}
@@ -315,7 +320,8 @@ html.trava,html.trava body{overflow:hidden!important;overscroll-behavior:none}.s
           <div class="opts" id="o-fab" role="group" aria-label="Fábrica" hidden style="grid-template-columns:1fr"></div><div class="err" id="e-fab" hidden>Escolha a fábrica.</div></div>
         <div class="campo"><label class="lb" for="local">Local observado <em>*</em></label><input id="local" type="text" autocomplete="off" placeholder="Onde você viu? (talhão, pátio, estrada…)"><div class="err" id="e-local" hidden>Diga o local.</div></div>
         <div class="campo"><label class="lb" for="desc">Descrição da ocorrência <em>*</em></label><textarea id="desc" placeholder="O que você observou?"></textarea><div class="err" id="e-desc" hidden>Descreva o que você observou.</div></div>
-        <div class="campo" style="margin-bottom:0"><label class="lb" for="acoes">Ações tomadas <em>*</em></label><textarea id="acoes" placeholder="O que você fez a respeito?"></textarea><div class="err" id="e-acoes" hidden>Diga o que foi feito.</div></div>
+        <div class="campo"><label class="lb" for="acoes">Ações tomadas <em>*</em></label><textarea id="acoes" placeholder="O que você fez a respeito?"></textarea><div class="err" id="e-acoes" hidden>Diga o que foi feito.</div></div>
+        <div class="campo" style="margin-bottom:0"><label class="lb">Evidência<span class="opc">(opcional)</span></label><div class="evs" id="evs"></div><label class="btn sec ev-add" id="ev-add"><svg class="ico"><use href="#i-mais"/></svg><span id="ev-t">Anexar foto</span><input id="ev-in" type="file" accept="image/*" aria-label="Anexar foto da evidência"></label><div class="err" id="e-ev" hidden></div></div>
       </div>
       <button class="btn" id="salvar" type="submit"><svg class="ico"><use href="#i-ok"/></svg>Salvar registro</button>
       <p class="sub centro" style="margin-top:12px">Sem internet? Pode salvar: o registro fica neste celular e é enviado sozinho quando o sinal voltar.</p>
@@ -357,7 +363,7 @@ var CFG=window.DNA_CFG||{}, URL_API=(CFG.url||"").trim(), $=function(i){return d
 var AREAS=["SILVICULTURA","COLHEITA","LOGÍSTICA","OUTROS"];
 var FAB={rrp:"SUZANO - RIBAS DO RIO PARDO (PROJETO CERRADO)",tls:"SUZANO - TRÊS LAGOAS (PROJETO HORIZONTE)"};
 var FABC={rrp:"Ribas do Rio Pardo",tls:"Três Lagoas"};
-var db=null, mem={kv:{},fila:{}}, semBanco=false, codigo="", eu=null, nomes=null, fotos={}, fv="", fotosAt=0, carFot=false, fila=[], sel={area:"",fab:""}, esc_=null, sincEm=false, delAj=null, tentativa=0, tRetry=null, tela="", perSel="", meusAll=null;
+var evs=[], db=null, mem={kv:{},fila:{}}, semBanco=false, codigo="", eu=null, nomes=null, fotos={}, fv="", fotosAt=0, carFot=false, fila=[], sel={area:"",fab:""}, esc_=null, sincEm=false, delAj=null, tentativa=0, tRetry=null, tela="", perSel="", meusAll=null;
 
 /* ---------- armazenamento (IndexedDB; se o navegador bloquear, guarda só enquanto a página estiver aberta) ---------- */
 function abre(){return new Promise(function(ok){
@@ -573,7 +579,18 @@ function desenhaFila(){
   var bd=$("t-bd"); bd.hidden=!pend.length; bd.textContent=pend.length;
   $("l-env").hidden=!pend.length||navigator.onLine===false;
 }
-function rascunhoSalva(){ kvSet("rascunho",{area:sel.area,fab:sel.fab,local:$("local").value,desc:$("desc").value,acoes:$("acoes").value}); }
+function rascunhoSalva(){ kvSet("rascunho",{area:sel.area,fab:sel.fab,local:$("local").value,desc:$("desc").value,acoes:$("acoes").value,ev:evs}); }
+/* evidência (opcional): até 3 fotos, reduzidas no próprio celular (funciona sem internet) */
+var EV_MAX=3;
+function desenhaEv(){
+  $("evs").innerHTML=evs.map(function(u,i){ return '<div class="ev"><img src="'+u+'" alt="Foto '+(i+1)+' da evidência"><button type="button" data-evx="'+i+'" aria-label="Tirar a foto '+(i+1)+'"><svg class="ico"><use href="#i-x"/></svg></button></div>'; }).join("");
+  $("ev-add").hidden=evs.length>=EV_MAX; $("ev-t").textContent=evs.length?"Anexar outra foto":"Anexar foto";
+}
+function reduzFoto(arq){ return new Promise(function(ok,er){
+  var u=URL.createObjectURL(arq), im=new Image();
+  im.onload=function(){ try{ var M=1280, w=im.naturalWidth, h=im.naturalHeight, f=Math.min(1,M/Math.max(w,h)), c=document.createElement("canvas");
+    c.width=Math.round(w*f); c.height=Math.round(h*f); c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",.7)); }catch(e){ URL.revokeObjectURL(u); er(e); } };
+  im.onerror=function(){ URL.revokeObjectURL(u); er(new Error("img")); }; im.src=u; }); }
 function valida(){
   var v=function(id,ok){ $("e-"+id).hidden=ok; return ok; }, r=[];
   r.push(v("area",!!sel.area)); r.push(v("fab",!!sel.fab)); r.push(v("local",$("local").value.trim().length>=2));
@@ -582,10 +599,10 @@ function valida(){
 }
 function salvar(ev){
   ev.preventDefault(); if(!eu) return; if(!valida()){ var e=document.querySelector(".err:not([hidden])"); if(e&&e.scrollIntoView) e.scrollIntoView({block:"center",behavior:"smooth"}); return; }
-  var d=new Date(), reg={id:novoId(),ts:d.getTime(),dia:hoje(),hora:p2(d.getHours())+":"+p2(d.getMinutes()),k:eu.k,tok:eu.tok,nome:eu.n,fab:sel.fab,fabrica:FAB[sel.fab],area:sel.area,local:$("local").value.trim(),descricao:$("desc").value.trim(),acoes:$("acoes").value.trim(),dev:(navigator.userAgent||"").slice(0,110),st:"p"};
+  var d=new Date(), reg={id:novoId(),ts:d.getTime(),dia:hoje(),hora:p2(d.getHours())+":"+p2(d.getMinutes()),k:eu.k,tok:eu.tok,nome:eu.n,fab:sel.fab,fabrica:FAB[sel.fab],area:sel.area,local:$("local").value.trim(),descricao:$("desc").value.trim(),acoes:$("acoes").value.trim(),dev:(navigator.userAgent||"").slice(0,110),st:"p"}; if(evs.length) reg.fotos=evs.slice();
   $("salvar").disabled=true;
   filaPut(reg).then(function(){ fila.push(reg); delAj=null; return kvDel("rascunho"); }).then(function(){
-    sel.area=""; $("local").value=""; $("desc").value=""; $("acoes").value=""; $("salvar").disabled=false; tentativa=0; meusAll=null;
+    sel.area=""; $("local").value=""; $("desc").value=""; $("acoes").value=""; evs=[]; desenhaEv(); $("salvar").disabled=false; tentativa=0; meusAll=null;
     mostraOk(false); return sincronizar(); }).catch(function(){ $("salvar").disabled=false; alert("Não consegui salvar neste celular. Libere espaço ou tire do modo privado e tente de novo."); });
 }
 function mostraOk(){
@@ -608,12 +625,12 @@ function sincronizar(){
   var pend=fila.filter(function(x){return x.st!=="e"&&x.tok}); if(pend.length){ kvSet("url",URL_API); pedeSync(); }   // garante o envio em segundo plano quando o sinal voltar, mesmo com o app fechado
   if(!pend.length||navigator.onLine===false){ desenhaFila(); return Promise.resolve(); }
   sincEm=true;
-  var lotes=[]; for(var i=0;i<pend.length;i+=10) lotes.push(pend.slice(i,i+10));
+  var lotes=[], lv=[]; pend.forEach(function(x){ if(x.fotos&&x.fotos.length) lotes.push([x]); else { lv.push(x); if(lv.length===10){ lotes.push(lv); lv=[]; } } }); if(lv.length) lotes.push(lv);
   var parou=false, reentrar=false;
   return lotes.reduce(function(p,lote){ return p.then(function(){ if(parou) return;
-    return api("POST",null,{acao:"enviar",regs:lote.map(function(x){return {id:x.id,k:x.k,tok:x.tok,dia:x.dia,hora:x.hora,fab:x.fab,fabrica:x.fabrica,area:x.area,local:x.local,descricao:x.descricao,acoes:x.acoes,dev:x.dev}})}).then(function(r){
+    return api("POST",null,{acao:"enviar",regs:lote.map(function(x){return {id:x.id,k:x.k,tok:x.tok,dia:x.dia,hora:x.hora,fab:x.fab,fabrica:x.fabrica,area:x.area,local:x.local,descricao:x.descricao,acoes:x.acoes,dev:x.dev,fotos:x.fotos}})}).then(function(r){
       if(r&&r.ok){ var ids={}; (r.ids||[]).forEach(function(i){ids[i]=1}); if((r.recusados||[]).length){ var rc={}; r.recusados.forEach(function(i){rc[i]=1}); if(eu&&lote.some(function(x){return rc[x.id]&&x.k===eu.k})) reentrar=true; parou=true; }
-        return Promise.all(lote.filter(function(x){return ids[x.id]}).map(function(x){ x.st="e"; x.env=Date.now(); return filaPut(x); })); }
+        return Promise.all(lote.filter(function(x){return ids[x.id]}).map(function(x){ x.st="e"; x.env=Date.now(); if(x.fotos){ x.ev=x.fotos.length; delete x.fotos; } return filaPut(x); })); }
       parou=true; }).catch(function(){ parou=true; }); }); },Promise.resolve()).then(function(){
     sincEm=false; return limpaAntigos(); }).then(function(){ desenhaFila(); if(tela==="ok") mostraOk(); if(tela==="form"||tela==="ok") desenhaLista();
     if(reentrar){ var o=(nomes&&nomes.lista||[]).filter(function(x){return eu&&x.k===eu.k})[0]; eu=null; return kvDel("eu").then(function(){ if(o){ abreSenha(o); $("sen-err").textContent="Sua senha mudou. Entre de novo para enviar os registros guardados."; $("sen-err").hidden=false; } else mostra("quem"); }); }
@@ -888,6 +905,9 @@ function ligaEventos(){
   $("eu-sai").onclick=sair;
   $("o-area").addEventListener("click",function(e){ var b=e.target.closest("[data-a]"); if(!b) return; sel.area=b.dataset.a; $("e-area").hidden=true; desenhaOpcoes(); rascunhoSalva(); });
   $("o-fab").addEventListener("click",function(e){ var b=e.target.closest("[data-f]"); if(!b) return; sel.fab=b.dataset.f; $("e-fab").hidden=true; desenhaOpcoes(); rascunhoSalva(); });
+  $("ev-in").addEventListener("change",function(){ var a=this.files&&this.files[0]; this.value=""; if(!a) return; $("e-ev").hidden=true;
+    reduzFoto(a).then(function(u){ if(evs.length<EV_MAX){ evs.push(u); desenhaEv(); rascunhoSalva(); } }).catch(function(){ $("e-ev").textContent="Não consegui abrir essa foto. Tente outra."; $("e-ev").hidden=false; }); });
+  $("evs").addEventListener("click",function(e){ var b=e.target.closest("[data-evx]"); if(!b) return; evs.splice(Number(b.dataset.evx),1); desenhaEv(); rascunhoSalva(); });
   ["local","desc","acoes"].forEach(function(i){ $(i).addEventListener("input",function(){ $("e-"+i).hidden=true; rascunhoSalva(); }); });
   $("f").addEventListener("submit",salvar);
   $("ok-novo").onclick=function(){ desenhaForm(); mostra("form"); };
@@ -935,7 +955,7 @@ function inicia(){
     codigo=r[0]||""; eu=(r[1]&&r[1].tok)?r[1]:null; nomes=r[2]||null; fila=r[4]||[]; fotos=r[5]||{}; fv=r[6]||""; var ras=r[3];
     // lista guardada pela versão antiga (sem a chave "k" de cada pessoa): descarta e baixa de novo (senão o login diz "sem acesso")
     if(nomes&&!(nomes.lista||[]).every(function(x){return x&&x.k})) nomes=null;
-    if(ras){ sel.area=ras.area||""; sel.fab=ras.fab||""; $("local").value=ras.local||""; $("desc").value=ras.desc||""; $("acoes").value=ras.acoes||""; }
+    if(ras){ sel.area=ras.area||""; sel.fab=ras.fab||""; $("local").value=ras.local||""; $("desc").value=ras.desc||""; $("acoes").value=ras.acoes||""; evs=(ras.ev||[]).slice(0,EV_MAX); desenhaEv(); }
     dicaInstalar();
     if(!codigo){ mostra("codigo"); $("cod").focus();
       // link com o código (…/?c=XXXX): entra sozinho, sem digitar; o código sai do endereço

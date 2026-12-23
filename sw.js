@@ -1,7 +1,7 @@
 // Guarda o app no celular para abrir SEM internet e ENVIA os registros pendentes sozinho quando o sinal volta (mesmo com o app fechado).
 // Atualização na hora: com internet o app sempre busca a versão mais nova do servidor (ignora o cache do navegador);
 // sem internet (ou servidor lento, 4 s) usa a cópia guardada. Mudou o app? Troque o número de V (garante limpar o cache antigo).
-const V = "dna-v50";
+const V = "dna-v51";
 const ARQ = ["./", "index.html", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "badge-dna.png", "icon-mono.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => Promise.all(ARQ.map(a => fetch(a, { cache: "no-store" }).then(r => r.ok && c.put(a, r)).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
@@ -33,14 +33,16 @@ async function enviarPendentes() {
     pend: (await rq(d.transaction("fila").objectStore("fila").getAll())).filter(x => x.st !== "e" && x.tok)
   }));
   if (!url || !pend.length) return;
-  for (let i = 0; i < pend.length; i += 10) {
-    const lote = pend.slice(i, i + 10);
+  const lotes = [], lv = [];   // registro com foto vai sozinho (pacote menor)
+  pend.forEach(x => { if (x.fotos && x.fotos.length) lotes.push([x]); else { lv.push(x); if (lv.length === 10) lotes.push(lv.splice(0)); } });
+  if (lv.length) lotes.push(lv);
+  for (const lote of lotes) {
     const resp = await fetch(url, { method: "POST", redirect: "follow", cache: "no-store", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ acao: "enviar", regs: lote.map(x => ({ id: x.id, k: x.k, tok: x.tok, dia: x.dia, hora: x.hora, fab: x.fab, fabrica: x.fabrica, area: x.area, local: x.local, descricao: x.descricao, acoes: x.acoes, dev: x.dev })) }) });
+      body: JSON.stringify({ acao: "enviar", regs: lote.map(x => ({ id: x.id, k: x.k, tok: x.tok, dia: x.dia, hora: x.hora, fab: x.fab, fabrica: x.fabrica, area: x.area, local: x.local, descricao: x.descricao, acoes: x.acoes, dev: x.dev, fotos: x.fotos })) }) });
     if (!resp.ok) throw new Error("http " + resp.status);   // erro: o navegador tenta de novo depois
     const r = await resp.json(), ids = new Set((r && r.ids) || []);
     if (!r || !r.ok) throw new Error("servidor");
-    await idb(async d => { const tx = d.transaction("fila", "readwrite"), s = tx.objectStore("fila"); lote.filter(x => ids.has(x.id)).forEach(x => { x.st = "e"; x.env = Date.now(); s.put(x); }); await new Promise((ok, er) => { tx.oncomplete = ok; tx.onerror = () => er(tx.error); }); });
+    await idb(async d => { const tx = d.transaction("fila", "readwrite"), s = tx.objectStore("fila"); lote.filter(x => ids.has(x.id)).forEach(x => { x.st = "e"; x.env = Date.now(); if (x.fotos) { x.ev = x.fotos.length; delete x.fotos; } s.put(x); }); await new Promise((ok, er) => { tx.oncomplete = ok; tx.onerror = () => er(tx.error); }); });
   }
   const cs = await self.clients.matchAll({ includeUncontrolled: true }); cs.forEach(c => c.postMessage({ dna: "enviado" }));
 }
