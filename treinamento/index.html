@@ -9,7 +9,8 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
 .shell{max-width:640px;margin:0 auto}
-.hero{position:relative;aspect-ratio:4/1;background:#0f2d5c url(cabecalho.jpg) center/cover no-repeat}
+.hero{position:relative;aspect-ratio:4/3;max-height:62vh;background:#0f2d5c url(cabecalho.jpg) 50% 42%/cover no-repeat}
+@media(min-width:560px){.hero{aspect-ratio:16/9}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 70%,#0f2d5ccc)}
 .head{background:var(--g);color:#fff;padding:14px 18px 16px}
 .head h1{margin:0;font-size:clamp(20px,5.6vw,26px);line-height:1.15;font-weight:800}
