@@ -55,8 +55,8 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:82vh;object-fit:cont
 </style></head><body>
 <div class="shell">
 <div class="hero" role="img" aria-label="Caminhão"><img src="logo.png" alt="Rebucci" style="position:absolute;top:10px;right:10px;height:30px;background:#fff;border-radius:8px;padding:4px 8px;z-index:1"></div>
-<div class="head"><h1>Painel do Motorista: como lançar o seu DNA</h1><p>Treinamento do aplicativo · cerca de 3 minutos</p>
-<div class="steps"><i class="on"></i><i></i><i></i></div></div>
+<div class="head"><h1>Painel do Motorista: DNA e Premiação</h1><p>Treinamento do aplicativo · cerca de 6 minutos</p>
+<div class="steps"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="wrap">
 
 <section class="card" id="s0"><h2>Identificação</h2><p class="m">Digite a sua matrícula para começar.</p>
@@ -65,14 +65,14 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:82vh;object-fit:cont
 <p class="m" id="busca" style="margin-top:10px"></p><p class="err" id="e0"></p>
 <div class="nav"><button class="btn" id="n0">Próximo</button></div></section>
 
-<section class="card hide" id="s1"><h2>1. Assista ao vídeo</h2>
+<section class="card hide" id="s1"><h2 id="t1">1. Assista ao vídeo do DNA</h2>
 <p class="aviso hide" id="aviso"></p><p class="m">Assista até o final. Não é possível avançar nem acelerar.</p>
 <div class="v"><video id="vd" src="video.mp4" playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
 <button class="fs" id="fs" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ov" id="ov" type="button"><b id="ic"></b><span id="ol">Assistir</span></button></div>
 <div class="bar"><i id="pg"></i></div><div id="st">0% assistido</div>
 <div class="nav"><button class="btn back" data-go="0">← Voltar</button><button class="btn" id="n1" disabled>Próximo</button></div></section>
 
-<section class="card hide" id="s3"><h2 id="tq">2. Teste rápido</h2><p class="m" id="sub">Acerte as 3 perguntas para concluir.</p><div id="qs"></div>
+<section class="card hide" id="s3"><h2 id="tq">2. Teste rápido do DNA</h2><p class="m" id="sub">Acerte as 3 perguntas para concluir.</p><div id="qs"></div>
 <p class="err" id="e3"></p>
 <div class="nav"><button class="btn back" data-go="1">← Voltar</button><button class="btn" id="env">Enviar</button></div></section>
 
@@ -94,8 +94,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('qs').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><div>${i+1}. ${esc(q[0])}</div>${q[1].map(o=>`<label class="op"><input type="radio" name="q${i}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`).join('');
 $('ic').innerHTML=PLAY;
-const v=$('vd');let max=0,visto=false,tent=0;const erros=new Set();
-const go=n=>{if(n!==1&&!v.paused)v.pause();for(const i of [0,1,3,4])$('s'+i).classList.toggle('hide',i!==n);document.querySelectorAll('.steps i').forEach((e,i)=>e.classList.toggle('on',i<=Math.min(n===3?2:n,2)));scrollTo({top:0,behavior:'smooth'})};
+let fase=1,obsDna='';const v=$('vd');let max=0,visto=false,tent=0;const erros=new Set();
+const go=n=>{if(n!==1&&!v.paused)v.pause();for(const i of [0,1,3,4])$('s'+i).classList.toggle('hide',i!==n);document.querySelectorAll('.steps i').forEach((e,i)=>e.classList.toggle('on',i<=(n===0?0:n===1?(fase===2?3:1):n===3?2:3)));scrollTo({top:0,behavior:'smooth'})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
 const MIN=new Set(['da','de','do','das','dos','e']),tit=n=>n.toLowerCase().replace(/\s+/g,' ').trim().split(' ').map((w,i)=>i&&MIN.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
 let tb,seq=0;const achou=n=>{$('nome').value=n||'';$('quem').classList.toggle('hide',!n);$('quem-n').textContent=n||''};
@@ -113,17 +113,21 @@ v.onpause=()=>{if(!v.ended)ov(true,PLAY,'Continuar')};
 v.onratechange=()=>{if(v.playbackRate!==1)v.playbackRate=1};
 v.onseeking=()=>{if(!visto&&v.currentTime>max+0.5)v.currentTime=max};
 v.ontimeupdate=()=>{if(visto)return;if(v.currentTime>max+1.2){v.currentTime=max;return}if(v.currentTime>max)max=v.currentTime;const p=v.duration?Math.min(100,max/v.duration*100):0;$('pg').style.width=p+'%';$('st').textContent=Math.round(p)+'% assistido'};
-v.onended=()=>{try{(document.exitFullscreen||document.webkitExitFullscreen||(()=>{})).call(document)}catch(_){};if(!visto&&v.duration&&max<v.duration-1){v.currentTime=max;v.play();return}visto=true;$('aviso').classList.add('hide');max=v.duration||max;$('pg').style.width='100%';$('st').textContent='Vídeo concluído ✔';$('n1').disabled=false;ov(true,REP,'Assistir de novo')};
+v.onended=()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement){const r=(document.exitFullscreen||document.webkitExitFullscreen).call(document);r&&r.catch&&r.catch(()=>{})}}catch(_){};if(!visto&&v.duration&&max<v.duration-1){v.currentTime=max;v.play();return}visto=true;$('aviso').classList.add('hide');max=v.duration||max;$('pg').style.width='100%';$('st').textContent='Vídeo concluído ✔';$('n1').disabled=false;ov(true,REP,'Assistir de novo')};
 v.oncontextmenu=e=>e.preventDefault();
-$('n1').onclick=()=>{if(visto)go(3)};
+$('n1').onclick=async()=>{if(!visto)return;if(fase===1){go(3);return}
+ $('n1').disabled=true;$('n1').textContent='Registrando…';
+ try{const x=await rpc('treino_dna_registrar',{_m:$('mat').value,_assistido:999,_tent:tent,_obs:obsDna});if(!x||!x.ok)throw new Error((x&&(x.erro||x.message))||'Erro ao registrar.');go(4)}
+ catch(e){$('st').textContent=(e.message||'Sem conexão')+' Tente de novo.';$('n1').disabled=false;$('n1').textContent='Concluir'}};
 $('qs').addEventListener('change',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('bad')});
 $('env').onclick=async()=>{
  const r=Q.map((_,i)=>(document.querySelector(`input[name=q${i}]:checked`)||{}).value);
  if(r.some(x=>!x)){$('e3').textContent='Responda as 3 perguntas.';return}
  $('env').disabled=true;$('env').textContent='Enviando…';$('e3').textContent='';tent++;
  try{const erradas=r.map((x,i)=>x===CERTAS[i]?-1:i).filter(i=>i>=0);let d={ok:!erradas.length,erradas};
-  if(d.ok){const er=[...erros].sort();const x=await rpc('treino_dna_registrar',{_m:$('mat').value,_assistido:max,_tent:tent,_obs:er.length?'Errou: '+er.map(i=>ROT[i]).join('; '):'Acertou de primeira'});if(!x||!x.ok)throw new Error((x&&(x.erro||x.message))||'Erro ao registrar.')}
-  if(d.ok)go(4);
+  if(d.ok){const er=[...erros].sort();obsDna=er.length?'Errou: '+er.map(i=>ROT[i]).join('; '):'Acertou de primeira';
+   // 24/12: depois das perguntas do DNA vem o vídeo da Premiação; o registro só sai quando ele termina
+   fase=2;visto=false;max=0;v.pause();v.src='premiacao.mp4';v.load();$('t1').textContent='3. Assista: como funciona a premiação';$('pg').style.width='0%';$('st').textContent='0% assistido';$('n1').disabled=true;$('n1').textContent='Concluir';$('aviso').classList.add('hide');document.querySelector('#s1 .back').classList.add('hide');ov(true,PLAY,'Assistir');go(1)}
   else{d.erradas.forEach(i=>erros.add(i));$('tq').textContent=d.erradas.length===1?'Refaça 1 pergunta':'Refaça '+d.erradas.length+' perguntas';Q.forEach((_,i)=>{const e=d.erradas.includes(i);$('q'+i).classList.toggle('hide',!e);$('q'+i).classList.toggle('bad',e)});$('sub').textContent=d.erradas.length===1?'Responda de novo a pergunta que você errou.':'Responda de novo as perguntas que você errou.';const n=d.erradas.length;
    visto=false;max=0;v.pause();v.currentTime=0;$('pg').style.width='0%';$('st').textContent='0% assistido';$('n1').disabled=true;ov(true,PLAY,'Assistir de novo');
    $('aviso').textContent=(n===1?'Você errou 1 pergunta':'Você errou '+n+' perguntas')+'. Assista ao vídeo de novo até o final e depois corrija a resposta.';$('aviso').classList.remove('hide');go(1)}}
