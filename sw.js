@@ -1,7 +1,7 @@
 // Guarda o app no celular para abrir SEM internet e ENVIA os registros pendentes sozinho quando o sinal volta (mesmo com o app fechado).
 // Atualização na hora: com internet o app sempre busca a versão mais nova do servidor (ignora o cache do navegador);
 // sem internet (ou servidor lento, 4 s) usa a cópia guardada. Mudou o app? Troque o número de V (garante limpar o cache antigo).
-const V = "dna-v53";
+const V = "dna-v54";
 const ARQ = ["./", "index.html", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "badge-dna.png", "icon-mono.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => Promise.all(ARQ.map(a => fetch(a, { cache: "no-store" }).then(r => r.ok && c.put(a, r)).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
@@ -10,7 +10,7 @@ self.addEventListener("activate", e => {
 // Do próprio app: rede primeiro (versão nova na hora), cópia do celular se não houver sinal. Do servidor (Apps Script): nunca passa por aqui.
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
-  const u = new URL(r.url); if (u.origin !== location.origin) return;
+  const u = new URL(r.url); if (u.origin !== location.origin || u.pathname.includes("/treinamento/")) return;
   e.respondWith((async () => {
     const guardado = () => caches.match(r, { ignoreSearch: true });
     try {

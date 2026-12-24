@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Histórico – Treinamento Painel do Motorista</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;font:15px/1.5 Montserrat,sans-serif;background:#eef2f8;color:#14203a}.w{max-width:900px;margin:0 auto;padding:18px}h1{color:#0f2d5c;font-size:22px;margin:0 0 4px}
+.c{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin-top:14px}input{font:15px Montserrat;padding:10px 12px;border:2px solid #cfd8e8;border-radius:10px}
+button{font:700 14px Montserrat;padding:10px 16px;border:0;border-radius:10px;background:#1d4f9c;color:#fff;cursor:pointer}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e6ebf3}th{color:#5b6680;font-size:12.5px;text-transform:uppercase}.k{display:flex;gap:12px;flex-wrap:wrap}.k div{background:#e8f0fc;border-radius:12px;padding:10px 16px}.k b{display:block;font-size:24px;color:#1d4f9c}
+.x{background:none;color:#b3261e;padding:4px 8px}.hide{display:none}</style></head><body><div class="w">
+<h1>Quem assistiu ao treinamento</h1><div style="color:#5b6680">Painel do Motorista · DNA</div>
+<div class="c" id="lg"><input id="s" type="password" placeholder="Senha"> <button id="ok">Entrar</button> <span id="e" style="color:#b3261e"></span></div>
+<div id="tl" class="hide"><div class="c k"><div><b id="t1">0</b>registros</div><div><b id="t2">0</b>pessoas</div><div><b id="t3">0</b>de primeira</div></div>
+<div class="c"><input id="f" placeholder="Filtrar por nome ou matrícula" style="width:100%;box-sizing:border-box"><table><thead><tr><th>Data</th><th>Nome</th><th>Matrícula</th><th>Teste</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div><script>
+const SB='https://cjfbjgqzakbpoqntbuyo.supabase.co/rest/v1/rpc/',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqZmJqZ3F6YWticG9xbnRidXlvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMzMzMTQsImV4cCI6MjExMTkwOTMxNH0.Mc5Kk0wppwPmDxoa-d9xp7BjI3AdbMRVa7aAGZ9MYBQ';let L=[],S='';
+const rpc=(f,b)=>fetch(SB+f,{method:'POST',headers:{apikey:K,'content-type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const d=await r.json();if(!r.ok)throw d;return d});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const desenha=()=>{const q=document.getElementById('f').value.toLowerCase(),V=L.filter(x=>(x.nome+' '+x.matricula).toLowerCase().includes(q));
+ t1.textContent=L.length;t2.textContent=new Set(L.map(x=>x.matricula)).size;t3.textContent=L.filter(x=>x.obs==='Acertou de primeira').length;
+ tb.innerHTML=V.map(x=>'<tr><td>'+new Date(x.ts).toLocaleString('pt-BR',{timeZone:'America/Campo_Grande'}).slice(0,17)+'</td><td>'+esc(x.nome)+'</td><td>'+esc(x.matricula)+'</td><td>'+esc(x.obs)+'</td><td><button class="x" data-id="'+x.id+'">apagar</button></td></tr>').join('')||'<tr><td colspan=5>Ninguém ainda.</td></tr>'};
+const carrega=async()=>{L=await rpc('treino_dna_lista',{_senha:S});lg.classList.add('hide');tl.classList.remove('hide');desenha()};
+ok.onclick=async()=>{S=s.value;try{await carrega();localStorage.setItem('hs',S)}catch(_){e.textContent='Senha errada.'}};
+f.oninput=desenha;tb.onclick=async ev=>{const b=ev.target.closest('[data-id]');if(!b)return;if(!confirm('Apagar este registro?'))return;await rpc('treino_dna_apagar',{_senha:S,_id:+b.dataset.id});carrega()};
+if(localStorage.getItem('hs')){S=localStorage.getItem('hs');carrega().catch(()=>{})}
+</script></body></html>

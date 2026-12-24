@@ -273,7 +273,7 @@ html.trava,html.trava body{overflow:hidden!important;overscroll-behavior:none}.s
 
   <section id="s-quem" hidden>
     <div class="card">
-      <div class="inp"><svg class="ico"><use href="#i-busca"/></svg><input id="q" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" placeholder="Digite a sua matrícula" aria-label="Digite a sua matrícula"></div>
+      <div class="inp"><svg class="ico"><use href="#i-busca"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite o seu nome" aria-label="Digite o seu nome"></div>
       <div class="res" id="res" aria-live="polite"></div>
     </div>
   </section>
@@ -450,30 +450,14 @@ function busca(q){
   return L.slice(0,8);
 }
 var nomesTent=0;
-/* 24/12: entra pela MATRÍCULA — o nome vem do Gerot (motoristas) ou, se não tiver, do Makro; depois casa com a lista de acesso */
-var MAT_SB="https://cjfbjgqzakbpoqntbuyo.supabase.co/rest/v1/rpc/treino_nome_por_matricula", MAT_K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqZmJqZ3F6YWticG9xbnRidXlvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMzMzMTQsImV4cCI6MjExMTkwOTMxNH0.Mc5Kk0wppwPmDxoa-d9xp7BjI3AdbMRVa7aAGZ9MYBQ", matT=0, matSeq=0, matCache={};
 function desenhaBusca(){
-  var inp=$("q"), box=$("res"), m=inp.value.replace(/\D/g,""); if(inp.value!==m) inp.value=m;
-  function poe(h,L){ box._L=L||[]; if(box._h!==h){ box._h=h; box.innerHTML=h; } }
-  clearTimeout(matT);
-  if(!nomes||!(nomes.lista||[]).length){ poe('<div class="aviso w">A lista de acesso ainda não chegou. Conecte-se à internet uma vez para baixar.</div>'); return; }
-  if(m.length<2){ poe(""); return; }
-  function mostraNome(nm){
-    if(!nm){ poe('<div class="aviso r">Matrícula não encontrada. Confira o número ou fale com o seu gestor.</div>'); return; }
-    var N=norm(nm), L=(nomes.lista||[]).filter(function(o){ return norm(o.n)===N; });
-    if(!L.length){ var T=N.split(" "); L=(nomes.lista||[]).filter(function(o){ var n=norm(o.n); return T.every(function(t){ return n.indexOf(t)>=0; }); }); }
-    if(!L.length){ poe('<div class="aviso r"><b>'+esc(titulo(nm))+'</b><br>Você ainda não tem acesso ao aplicativo. Fale com o seu gestor.</div>'); if(Date.now()-nomesTent>15e3){ nomesTent=Date.now(); carregaNomes().then(function(){ if(tela==="quem") desenhaBusca(); }); } return; }
-    poe(L.slice(0,3).map(function(o,i){return '<button type="button" data-i="'+i+'" data-k="'+esc(o.k)+'">'+avatar("",o.k,o.n)+'<span><b>'+esc(titulo(o.n))+'</b><small>'+esc(o.c==="op"?"Operador de grua":"Motorista")+(o.f&&FABC[o.f]?" · "+esc(FABC[o.f]):"")+'</small></span><span class="go">'+icone("seta")+'</span></button>'}).join(""), L.slice(0,3));
-    pintaFotos();
-  }
-  if(matCache.hasOwnProperty(m)){ mostraNome(matCache[m]); return; }
-  if(navigator.onLine===false){ poe('<div class="aviso w">Sem internet. Para entrar pela primeira vez é preciso estar com sinal.</div>'); return; }
-  poe('<div class="aviso">Buscando…</div>');
-  matT=setTimeout(function(){ var k=++matSeq;
-    fetch(MAT_SB,{method:"POST",headers:{apikey:MAT_K,"Content-Type":"application/json"},body:JSON.stringify({_m:m})}).then(function(r){ return r.json(); })
-      .then(function(nm){ if(k!==matSeq) return; matCache[m]=nm||null; mostraNome(nm); })
-      .catch(function(){ if(k===matSeq) poe('<div class="aviso w">Sem conexão. Tente de novo.</div>'); });
-  },450);
+  var q=$("q").value, L=busca(q), box=$("res");
+  // não achou o nome: pode ser cadastro novo — confere o servidor agora (no máximo 1 vez a cada 15 s) e redesenha se chegou
+  if(q.trim().length>=3&&!L.length&&Date.now()-nomesTent>15e3&&navigator.onLine!==false){ nomesTent=Date.now(); carregaNomes().then(function(){ if(tela==="quem"&&busca($("q").value).length) desenhaBusca(); }); }
+  if(!nomes||!(nomes.lista||[]).length){ box.innerHTML='<div class="aviso w">A lista de nomes ainda não chegou. Conecte-se à internet uma vez para baixar.</div>'; return; }
+  if(!q.trim()){ box.innerHTML=""; return; }
+  var h=L.length?L.map(function(o,i){return '<button type="button" data-i="'+i+'" data-k="'+esc(o.k)+'">'+avatar("",o.k,o.n)+'<span><b>'+esc(titulo(o.n))+'</b><small>'+esc(o.c==="op"?"Operador de grua":"Motorista")+(o.f&&FABC[o.f]?" · "+esc(FABC[o.f]):"")+'</small></span><span class="go">'+icone("seta")+'</span></button>'}).join(""):'<div class="aviso r">Nenhum nome encontrado. Confira a escrita. Se o seu nome não aparece, você ainda não tem acesso: fale com o responsável.</div>';
+  box._L=L; if(box._h!==h){ box._h=h; box.innerHTML=h; }   // só redesenha se mudou: nada pisca
 }
 
 /* ---------- entrar (nome + senha = matrícula) ---------- */

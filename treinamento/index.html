@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2d5c">
+<title>Treinamento – Painel do Motorista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1d4f9c;--g2:#e8f0fc;--y:#f2c230;--ink:#14201a;--mut:#5b6b61;--bg:#eef1ee;--red:#b3261e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.shell{max-width:640px;margin:0 auto}
+.hero{position:relative;aspect-ratio:4/1;background:#0f2d5c url(cabecalho.jpg) center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 70%,#0f2d5ccc)}
+.head{background:var(--g);color:#fff;padding:14px 18px 16px}
+.head h1{margin:0;font-size:clamp(20px,5.6vw,26px);line-height:1.15;font-weight:800}
+.head p{margin:4px 0 0;font-size:14px;opacity:.9}
+.steps{display:flex;gap:6px;margin-top:12px}.steps i{flex:1;height:4px;border-radius:3px;background:#ffffff2e}.steps i.on{background:#ffffffd9}
+.wrap{padding:14px 12px 28px}
+.card{background:#fff;border-radius:16px;padding:20px 18px;box-shadow:0 2px 12px #0000000f}
+h2{font-size:19px;margin:0 0 6px;color:var(--g);font-weight:800}
+p.m{color:var(--mut);margin:0;font-size:14.5px}
+label.f{display:block;font-weight:700;margin:16px 0 6px;font-size:15px}
+input.t{width:100%;font:16px Montserrat,sans-serif;padding:14px;border:2px solid #d4ddd7;border-radius:12px;background:#fafcfb}
+input.t:focus{outline:none;border-color:var(--g);background:#fff}
+.nav{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;min-height:52px;padding:0 16px;border:0;border-radius:14px;background:var(--g);color:#fff;font:700 16px Montserrat,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{background:#b5c2ba;cursor:not-allowed}
+.back{flex:0 0 auto;background:#fff;color:var(--g);border:2px solid var(--g);padding:0 18px}
+.err{color:var(--red);font-weight:700;margin:12px 0 0;font-size:14.5px}
+.err:empty{display:none}
+.v{position:relative;background:#000;border-radius:14px;overflow:hidden;margin-top:14px}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.ov{position:absolute;inset:0;border:0;background:#00000033;color:#fff;font:700 16px Montserrat,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.ov b{width:66px;height:66px;border-radius:50%;background:#ffffff33;border:1.5px solid #ffffff80;color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ov span{font-weight:600;font-size:14px;text-shadow:0 1px 4px #0008}
+.ov svg{width:26px;height:26px}
+.bar{height:8px;background:#dfe5e1;border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s linear}
+#st{margin-top:6px;font-size:14px;color:var(--mut)}
+.poster{width:100%;border-radius:12px;display:block;margin-top:12px}
+.q{margin-top:20px}.q>div{font-weight:700;font-size:15.5px}
+.op{display:flex;gap:12px;align-items:center;padding:13px 14px;border:2px solid #e1e7e3;border-radius:12px;margin-top:8px;cursor:pointer;font-weight:500;font-size:15px;line-height:1.35}
+.op:has(input:checked){border-color:var(--g);background:var(--g2)}
+.op input{width:20px;height:20px;accent-color:var(--g);flex:none;margin:0}
+.q.bad .op:has(input:checked){border-color:var(--red);background:#fdecea}
+.q.bad>div::after{content:" – você errou esta";color:var(--red);font-weight:600;font-size:13.5px}
+.done{text-align:center;padding:32px 20px}
+.done .ok{width:76px;height:76px;border-radius:50%;background:var(--g);display:grid;place-items:center;margin:0 auto 14px}
+.aviso{background:#fdecea;color:var(--red);font-weight:700;border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:14.5px}
+.hide{display:none}
+.quem{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--g2);border:2px solid var(--g)}.quem small{display:block;font-size:12.5px;color:var(--mut);font-weight:600}.quem b{display:block;font-size:17px;color:var(--g);margin-top:2px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<div class="shell">
+<div class="hero" role="img" aria-label="Caminhão"><img src="logo.png" alt="Rebucci" style="position:absolute;top:10px;right:10px;height:30px;background:#fff;border-radius:8px;padding:4px 8px;z-index:1"></div>
+<div class="head"><h1>Painel do Motorista: como lançar o seu DNA</h1><p>Treinamento do aplicativo · cerca de 3 minutos</p>
+<div class="steps"><i class="on"></i><i></i><i></i></div></div>
+<div class="wrap">
+
+<section class="card" id="s0"><h2>Identificação</h2><p class="m">Digite a sua matrícula para começar.</p>
+<label class="f" for="mat">Matrícula</label><input class="t" id="mat" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Somente números">
+<input type="hidden" id="nome"><div class="quem hide" id="quem"><small>Colaborador</small><b id="quem-n"></b></div>
+<p class="m" id="busca" style="margin-top:10px"></p><p class="err" id="e0"></p>
+<div class="nav"><button class="btn" id="n0">Próximo</button></div></section>
+
+<section class="card hide" id="s1"><h2>1. Assista ao vídeo</h2>
+<p class="aviso hide" id="aviso"></p><p class="m">Assista até o final. Não é possível avançar nem acelerar.</p>
+<div class="v"><video id="vd" src="video.mp4" playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+<button class="ov" id="ov" type="button"><b id="ic"></b><span id="ol">Assistir</span></button></div>
+<div class="bar"><i id="pg"></i></div><div id="st">0% assistido</div>
+<div class="nav"><button class="btn back" data-go="0">← Voltar</button><button class="btn" id="n1" disabled>Próximo</button></div></section>
+
+<section class="card hide" id="s3"><h2 id="tq">2. Teste rápido</h2><p class="m" id="sub">Acerte as 3 perguntas para concluir.</p><div id="qs"></div>
+<p class="err" id="e3"></p>
+<div class="nav"><button class="btn back" data-go="1">← Voltar</button><button class="btn" id="env">Enviar</button></div></section>
+
+<section class="card hide done" id="s4"><div class="ok"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2>Treinamento concluído!</h2><p class="m">Você acertou as 3 perguntas. Sua participação foi registrada.</p>
+<p style="margin:16px 0 0;font-weight:700">Lance o seu DNA e receba a sua premiação completa!</p></section>
+</div></div>
+<script>{
+const SB='https://cjfbjgqzakbpoqntbuyo.supabase.co/rest/v1/rpc/',SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqZmJqZ3F6YWticG9xbnRidXlvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMzMzMTQsImV4cCI6MjExMTkwOTMxNH0.Mc5Kk0wppwPmDxoa-d9xp7BjI3AdbMRVa7aAGZ9MYBQ';
+const rpc=(f,b)=>fetch(SB+f,{method:'POST',headers:{apikey:SBK,'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const Q=[["Quem passa o código de acesso do aplicativo?",["O próprio motorista cria","O seu gestor","Qualquer colega"]],
+["Se você estiver sem internet na hora de lançar o DNA, o que acontece?",["O registro se perde","Fica guardado no celular e é enviado sozinho quando tiver sinal","Precisa lançar de novo depois"]],
+["Em quais dias chegam os lembretes de fechamento?",["Dias 18, 19 e 20","Só no dia 21","Todo dia do mês"]]];
+const CERTAS=["O seu gestor","Fica guardado no celular e é enviado sozinho quando tiver sinal","Dias 18, 19 e 20"];
+const ROT=["Código de acesso","Sem internet","Dias dos lembretes"];
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+const REP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('qs').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><div>${i+1}. ${esc(q[0])}</div>${q[1].map(o=>`<label class="op"><input type="radio" name="q${i}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`).join('');
+$('ic').innerHTML=PLAY;
+const v=$('vd');let max=0,visto=false,tent=0;const erros=new Set();
+const go=n=>{if(n!==1&&!v.paused)v.pause();for(const i of [0,1,3,4])$('s'+i).classList.toggle('hide',i!==n);document.querySelectorAll('.steps i').forEach((e,i)=>e.classList.toggle('on',i<=Math.min(n===3?2:n,2)));scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+const MIN=new Set(['da','de','do','das','dos','e']),tit=n=>n.toLowerCase().replace(/\s+/g,' ').trim().split(' ').map((w,i)=>i&&MIN.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+let tb,seq=0;const achou=n=>{$('nome').value=n||'';$('quem').classList.toggle('hide',!n);$('quem-n').textContent=n||''};
+$('mat').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');achou('');$('e0').textContent='';clearTimeout(tb);const m=e.target.value;
+ if(m.length<2){$('busca').textContent='';return}$('busca').textContent='Buscando…';
+ tb=setTimeout(async()=>{const k=++seq;try{const n=await rpc('treino_nome_por_matricula',{_m:m});if(k!==seq)return;
+  if(n){achou(tit(n));$('busca').textContent=''}else $('busca').textContent='Matrícula não encontrada. Confira o número ou fale com o seu gestor.'}catch(_){if(k===seq)$('busca').textContent='Sem conexão. Tente de novo.'}},450)});
+$('n0').onclick=()=>{if(!$('mat').value){$('e0').textContent='Digite a sua matrícula.';return}if(!$('nome').value){$('e0').textContent='Aguarde aparecer o seu nome. Se não aparecer, confira a matrícula.';return}$('e0').textContent='';go(1)};
+const ov=(show,icon,txt)=>{$('ov').style.display=show?'flex':'none';if(icon)$('ic').innerHTML=icon;if(txt)$('ol').textContent=txt};
+$('ov').onclick=()=>{if(v.ended)v.currentTime=0;v.play().catch(()=>{$('st').textContent='Toque de novo para começar.'})};
+v.onplay=()=>ov(false);
+v.onpause=()=>{if(!v.ended)ov(true,PLAY,'Continuar')};
+v.onratechange=()=>{if(v.playbackRate!==1)v.playbackRate=1};
+v.onseeking=()=>{if(!visto&&v.currentTime>max+0.5)v.currentTime=max};
+v.ontimeupdate=()=>{if(visto)return;if(v.currentTime>max+1.2){v.currentTime=max;return}if(v.currentTime>max)max=v.currentTime;const p=v.duration?Math.min(100,max/v.duration*100):0;$('pg').style.width=p+'%';$('st').textContent=Math.round(p)+'% assistido'};
+v.onended=()=>{if(!visto&&v.duration&&max<v.duration-1){v.currentTime=max;v.play();return}visto=true;$('aviso').classList.add('hide');max=v.duration||max;$('pg').style.width='100%';$('st').textContent='Vídeo concluído ✔';$('n1').disabled=false;ov(true,REP,'Assistir de novo')};
+v.oncontextmenu=e=>e.preventDefault();
+$('n1').onclick=()=>{if(visto)go(3)};
+$('qs').addEventListener('change',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('bad')});
+$('env').onclick=async()=>{
+ const r=Q.map((_,i)=>(document.querySelector(`input[name=q${i}]:checked`)||{}).value);
+ if(r.some(x=>!x)){$('e3').textContent='Responda as 3 perguntas.';return}
+ $('env').disabled=true;$('env').textContent='Enviando…';$('e3').textContent='';tent++;
+ try{const erradas=r.map((x,i)=>x===CERTAS[i]?-1:i).filter(i=>i>=0);let d={ok:!erradas.length,erradas};
+  if(d.ok){const er=[...erros].sort();const x=await rpc('treino_dna_registrar',{_m:$('mat').value,_assistido:max,_tent:tent,_obs:er.length?'Errou: '+er.map(i=>ROT[i]).join('; '):'Acertou de primeira'});if(!x||!x.ok)throw new Error((x&&(x.erro||x.message))||'Erro ao registrar.')}
+  if(d.ok)go(4);
+  else{d.erradas.forEach(i=>erros.add(i));$('tq').textContent=d.erradas.length===1?'Refaça 1 pergunta':'Refaça '+d.erradas.length+' perguntas';Q.forEach((_,i)=>{const e=d.erradas.includes(i);$('q'+i).classList.toggle('hide',!e);$('q'+i).classList.toggle('bad',e)});$('sub').textContent=d.erradas.length===1?'Responda de novo a pergunta que você errou.':'Responda de novo as perguntas que você errou.';const n=d.erradas.length;
+   visto=false;max=0;v.pause();v.currentTime=0;$('pg').style.width='0%';$('st').textContent='0% assistido';$('n1').disabled=true;ov(true,PLAY,'Assistir de novo');
+   $('aviso').textContent=(n===1?'Você errou 1 pergunta':'Você errou '+n+' perguntas')+'. Assista ao vídeo de novo até o final e depois corrija a resposta.';$('aviso').classList.remove('hide');go(1)}}
+ catch(e){tent--;$('e3').textContent=(e.message||'Sem conexão')+' Tente de novo.'}
+ $('env').disabled=false;$('env').textContent='Enviar';
+};
+}</script>
+</body></html>
