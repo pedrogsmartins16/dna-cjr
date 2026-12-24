@@ -30,7 +30,8 @@ input.t:focus{outline:none;border-color:var(--g);background:#fff}
 .err{color:var(--red);font-weight:700;margin:12px 0 0;font-size:14.5px}
 .err:empty{display:none}
 .v{position:relative;background:#000;border-radius:14px;overflow:hidden;margin-top:14px}
-video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+video{display:block;width:100%;aspect-ratio:9/16;max-height:82vh;object-fit:contain;background:#000}
+.v:fullscreen,.v:-webkit-full-screen{border-radius:0;display:flex;align-items:center;justify-content:center}.v:fullscreen video,.v:-webkit-full-screen video{width:100%;height:100%;max-height:none;aspect-ratio:auto}
 .ov{position:absolute;inset:0;border:0;background:#00000033;color:#fff;font:700 16px Montserrat,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer}
 .ov b{width:66px;height:66px;border-radius:50%;background:#ffffff33;border:1.5px solid #ffffff80;color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .ov span{font-weight:600;font-size:14px;text-shadow:0 1px 4px #0008}
@@ -103,13 +104,14 @@ $('mat').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/
   if(n){achou(tit(n));$('busca').textContent=''}else $('busca').textContent='Matrícula não encontrada. Confira o número ou fale com o seu gestor.'}catch(_){if(k===seq)$('busca').textContent='Sem conexão. Tente de novo.'}},450)});
 $('n0').onclick=()=>{if(!$('mat').value){$('e0').textContent='Digite a sua matrícula.';return}if(!$('nome').value){$('e0').textContent='Aguarde aparecer o seu nome. Se não aparecer, confira a matrícula.';return}$('e0').textContent='';go(1)};
 const ov=(show,icon,txt)=>{$('ov').style.display=show?'flex':'none';if(icon)$('ic').innerHTML=icon;if(txt)$('ol').textContent=txt};
-$('ov').onclick=()=>{if(v.ended)v.currentTime=0;v.play().catch(()=>{$('st').textContent='Toque de novo para começar.'})};
+const tela=()=>{const c=$('ov').parentNode;if(document.fullscreenElement||document.webkitFullscreenElement)return;try{const f=c.requestFullscreen||c.webkitRequestFullscreen;if(f){const r=f.call(c);r&&r.then&&r.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})).catch(()=>{})}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch(_){}};
+$('ov').onclick=()=>{tela();if(v.ended)v.currentTime=0;v.play().catch(()=>{$('st').textContent='Toque de novo para começar.'})};
 v.onplay=()=>ov(false);
 v.onpause=()=>{if(!v.ended)ov(true,PLAY,'Continuar')};
 v.onratechange=()=>{if(v.playbackRate!==1)v.playbackRate=1};
 v.onseeking=()=>{if(!visto&&v.currentTime>max+0.5)v.currentTime=max};
 v.ontimeupdate=()=>{if(visto)return;if(v.currentTime>max+1.2){v.currentTime=max;return}if(v.currentTime>max)max=v.currentTime;const p=v.duration?Math.min(100,max/v.duration*100):0;$('pg').style.width=p+'%';$('st').textContent=Math.round(p)+'% assistido'};
-v.onended=()=>{if(!visto&&v.duration&&max<v.duration-1){v.currentTime=max;v.play();return}visto=true;$('aviso').classList.add('hide');max=v.duration||max;$('pg').style.width='100%';$('st').textContent='Vídeo concluído ✔';$('n1').disabled=false;ov(true,REP,'Assistir de novo')};
+v.onended=()=>{try{(document.exitFullscreen||document.webkitExitFullscreen||(()=>{})).call(document)}catch(_){};if(!visto&&v.duration&&max<v.duration-1){v.currentTime=max;v.play();return}visto=true;$('aviso').classList.add('hide');max=v.duration||max;$('pg').style.width='100%';$('st').textContent='Vídeo concluído ✔';$('n1').disabled=false;ov(true,REP,'Assistir de novo')};
 v.oncontextmenu=e=>e.preventDefault();
 $('n1').onclick=()=>{if(visto)go(3)};
 $('qs').addEventListener('change',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('bad')});
