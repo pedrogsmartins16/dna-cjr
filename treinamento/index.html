@@ -33,6 +33,7 @@ input.t:focus{outline:none;border-color:var(--g);background:#fff}
 video{display:block;width:100%;aspect-ratio:9/16;max-height:82vh;object-fit:contain;background:#000}
 .v:fullscreen,.v:-webkit-full-screen{border-radius:0;display:flex;align-items:center;justify-content:center}.v:fullscreen video,.v:-webkit-full-screen video{width:100%;height:100%;max-height:none;aspect-ratio:auto}
 .ov{position:absolute;inset:0;border:0;background:#00000033;color:#fff;font:700 16px Montserrat,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.fs{position:absolute;right:10px;bottom:10px;z-index:3;width:44px;height:44px;border:0;border-radius:12px;background:#0009;display:grid;place-items:center;cursor:pointer}
 .ov b{width:66px;height:66px;border-radius:50%;background:#ffffff33;border:1.5px solid #ffffff80;color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .ov span{font-weight:600;font-size:14px;text-shadow:0 1px 4px #0008}
 .ov svg{width:26px;height:26px}
@@ -67,7 +68,7 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:82vh;object-fit:cont
 <section class="card hide" id="s1"><h2>1. Assista ao vídeo</h2>
 <p class="aviso hide" id="aviso"></p><p class="m">Assista até o final. Não é possível avançar nem acelerar.</p>
 <div class="v"><video id="vd" src="video.mp4" playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
-<button class="ov" id="ov" type="button"><b id="ic"></b><span id="ol">Assistir</span></button></div>
+<button class="fs" id="fs" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ov" id="ov" type="button"><b id="ic"></b><span id="ol">Assistir</span></button></div>
 <div class="bar"><i id="pg"></i></div><div id="st">0% assistido</div>
 <div class="nav"><button class="btn back" data-go="0">← Voltar</button><button class="btn" id="n1" disabled>Próximo</button></div></section>
 
@@ -105,7 +106,8 @@ $('mat').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/
 $('n0').onclick=()=>{if(!$('mat').value){$('e0').textContent='Digite a sua matrícula.';return}if(!$('nome').value){$('e0').textContent='Aguarde aparecer o seu nome. Se não aparecer, confira a matrícula.';return}$('e0').textContent='';go(1)};
 const ov=(show,icon,txt)=>{$('ov').style.display=show?'flex':'none';if(icon)$('ic').innerHTML=icon;if(txt)$('ol').textContent=txt};
 const tela=()=>{const c=$('ov').parentNode;if(document.fullscreenElement||document.webkitFullscreenElement)return;try{const f=c.requestFullscreen||c.webkitRequestFullscreen;if(f){const r=f.call(c);r&&r.then&&r.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})).catch(()=>{})}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch(_){}};
-$('ov').onclick=()=>{tela();if(v.ended)v.currentTime=0;v.play().catch(()=>{$('st').textContent='Toque de novo para começar.'})};
+$('fs').onclick=e=>{e.stopPropagation();if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else tela()};
+$('ov').onclick=()=>{if(v.ended)v.currentTime=0;v.play().catch(()=>{$('st').textContent='Toque de novo para começar.'})};
 v.onplay=()=>ov(false);
 v.onpause=()=>{if(!v.ended)ov(true,PLAY,'Continuar')};
 v.onratechange=()=>{if(v.playbackRate!==1)v.playbackRate=1};
